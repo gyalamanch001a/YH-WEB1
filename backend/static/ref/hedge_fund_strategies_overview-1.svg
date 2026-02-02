@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520">
+  <style>
+    .title{font:700 20px sans-serif;fill:#111}
+    .sub{font:600 15px sans-serif;fill:#222}
+    .label{font:500 12px sans-serif;fill:#333}
+    .box{fill:#f7f9fc;stroke:#2a6fdb;stroke-width:2}
+    .arrow{stroke:#555;stroke-width:2;marker-end:url(#a)}
+  </style>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="20" y="36" class="title">Hedge Fund Strategies — Overview</text>
+  <text x="20" y="60" class="label">Buckets commonly used by top funds (illustrative)</text>
+
+  <g transform="translate(20,90)">
+    <rect class="box" x="0" y="0" width="250" height="90" rx="10"/>
+    <text x="16" y="24" class="sub">Long/Short Equity</text>
+    <text x="16" y="46" class="label">• Pair trades, factor tilts, market/sector neutrality</text>
+    <text x="16" y="66" class="label">• Alpha + risk controls (beta, drawdown)</text>
+  </g>
+
+  <g transform="translate(310,90)">
+    <rect class="box" x="0" y="0" width="250" height="90" rx="10"/>
+    <text x="16" y="24" class="sub">Global Macro</text>
+    <text x="16" y="46" class="label">• Rates/FX/Equities/Commodities, discretionary & systematic</text>
+    <text x="16" y="66" class="label">• Theme-driven, regime aware</text>
+  </g>
+
+  <g transform="translate(600,90)">
+    <rect class="box" x="0" y="0" width="250" height="90" rx="10"/>
+    <text x="16" y="24" class="sub">Quant/Stat Arb</text>
+    <text x="16" y="46" class="label">• Cross-sectional alphas, mean reversion, momentum</text>
+    <text x="16" y="66" class="label">• Risk model + portfolio construction</text>
+  </g>
+
+  <g transform="translate(20,210)">
+    <rect class="box" x="0" y="0" width="250" height="90" rx="10"/>
+    <text x="16" y="24" class="sub">Event-Driven</text>
+    <text x="16" y="46" class="label">• M&A, spin-offs, restructurings</text>
+    <text x="16" y="66" class="label">• Catalyst calendar, probabilities</text>
+  </g>
+
+  <g transform="translate(310,210)">
+    <rect class="box" x="0" y="0" width="250" height="90" rx="10"/>
+    <text x="16" y="24" class="sub">Credit/Relative Value</text>
+    <text x="16" y="46" class="label">• Curve, basis, capital structure</text>
+    <text x="16" y="66" class="label">• Liquidity and tail management</text>
+  </g>
+
+  <g transform="translate(600,210)">
+    <rect class="box" x="0" y="0" width="250" height="90" rx="10"/>
+    <text x="16" y="24" class="sub">Multi-Strategy</text>
+    <text x="16" y="46" class="label">• Internal diversification across sleeves</text>
+    <text x="16" y="66" class="label">• Capital & risk allocation overlays</text>
+  </g>
+
+  <g transform="translate(20,340)">
+    <text x="0" y="0" class="sub">Risk/Process Overlays</text>
+    <line x1="0" y1="8" x2="840" y2="8" stroke="#ddd"/>
+    <text x="0" y="32" class="label">• Portfolio construction: position sizing, exposure limits, stop-loss</text>
+    <text x="0" y="52" class="label">• Risk management: VaR, scenario/stress, drawdown controls</text>
+    <text x="0" y="72" class="label">• Research loops: data, backtests, attribution</text>
+  </g>
+</svg>

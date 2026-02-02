@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quick Scanner Demo</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; padding: 0; }
+    header { padding: 16px 20px; border-bottom: 1px solid #ccc; display: flex; gap: 12px; align-items: center; }
+    h1 { margin: 0; font-size: 18px; }
+    main { max-width: 980px; margin: 0 auto; padding: 20px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+    input[type=text], input[type=number] { padding: 8px; border: 1px solid #888; border-radius: 6px; min-width: 240px; }
+    button { padding: 8px 12px; border: 1px solid #444; border-radius: 6px; background: #0d6efd; color: white; cursor: pointer; }
+    button.secondary { background: #6c757d; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .note { font-size: 12px; opacity: .8; }
+    .badge { font-size: 11px; padding: 2px 6px; border-radius: 999px; border: 1px solid #999; }
+    .ok { color: #198754; border-color: #198754; }
+    .warn { color: #c77d00; border-color: #c77d00; }
+    .err { color: #dc3545; border-color: #dc3545; }
+    .card { border: 1px solid #4444; border-radius: 10px; padding: 12px; margin: 10px 0; }
+    .grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Quick Scanner Demo</h1>
+    <span id="health" class="badge">checking…</span>
+      <div id="global-progress" class="progress top-progress" style="display:none;"><div class="bar"></div></div>
+  <span class="note">/api/scan-to-setups with ATR-based plan (2R/3R)</span>
+  </header>
+  <main>
+    <section>
+      <div class="row">
+        <label for="tickers"><strong>Tickers</strong></label>
+        <input id="tickers" type="text" placeholder="AAPL MSFT NVDA AMD META TSLA SOFI PLTR RIVN MARA RIOT COIN GME LCID" />
+        <button id="btnPrefill" class="secondary">Prefill</button>
+      </div>
+      <div class="row">
+        <label>Top N</label>
+        <input id="topn" type="number" min="1" max="20" value="5" />
+        <label>Min Range %</label>
+        <input id="range" type="number" step="0.01" value="0.03" />
+        <label style="display:flex;align-items:center;gap:6px;">
+          <input id="intraday" type="checkbox" checked /> Use real-time price
+        </label>
+        <button id="btnScan">Run scan</button>
+      </div>
+      <div class="note">Tip: This demo runs with relaxed gates. Backend may use mock data if configured for reliability.</div>
+    </section>
+
+    <section id="results"></section>
+  </main>
+
+  <script>
+    const base = '';
+
+    async function refreshHealth(){
+      const tag = document.getElementById('health');
+      try{
+        const r = await fetch(base + '/api/health');
+        if(!r.ok) throw new Error('http ' + r.status);
+        const j = await r.json();
+        tag.textContent = `health: ok / memory=${j.in_memory ? 'in-memory' : 'mongo'}`;
+        tag.className = 'badge ok';
+      }catch(e){
+        tag.textContent = 'health: offline';
+        tag.className = 'badge err';
+      }
+    }
+
+    function prefill(){
+      document.getElementById('tickers').value = 'AAPL MSFT NVDA AMD META TSLA SOFI PLTR RIVN MARA RIOT COIN GME LCID';
+    }
+
+    function fmt(n){ return (n==null || isNaN(n)) ? '-' : (typeof n==='number'? n.toFixed(2) : n); }
+
+    function renderSetups(payload){
+      const c = document.getElementById('results');
+      c.innerHTML = '';
+      if(!payload || !payload.setups || payload.setups.length===0){
+        c.innerHTML = '<div class="card">No setups found.</div>';
+        return;
+      }
+      const wrap = document.createElement('div');
+      wrap.className = 'grid';
+      for(const s of payload.setups){
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div><strong>${s.ticker}</strong> <span class="note">$${fmt(s.price)}</span></div>
+            <a class="note" href="https://finance.yahoo.com/quote/${s.ticker}" target="_blank">Yahoo</a>
+          </div>
+          <div class="note" style="margin:6px 0 10px 0;">${s.headline}</div>
+          <div class="note">Source: <span class="badge ${s.data_mode==='mock'?'warn':'ok'}">${s.data_mode||'unknown'} data</span>${s.as_of?` · as of ${s.as_of}`:''}</div>
+          <div style="display:grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap:4px;">
+            <div>Entry: <code>$${fmt(s.price)}</code></div>
+            <div>Stop: <code>$${fmt(s.atr14? (s.price - 0.8*s.atr14) : null)}</code></div>
+            <div>T1 (~2R): <code>$${fmt(s.atr14? (s.price + 1.6*s.atr14) : null)}</code></div>
+            <div>T2 (~3R): <code>$${fmt(s.atr14? (s.price + 2.4*s.atr14) : null)}</code></div>
+          </div>
+          <div class="note" style="margin-top:6px;">RSI14 ${fmt(s.rsi14)}, SMA20 ${fmt(s.sma20)}, SMA50 ${fmt(s.sma50)}</div>
+          <details style="margin-top:8px;">
+            <summary>Narrative</summary>
+            <div style="margin-top:6px; white-space:pre-wrap;">${s.narrative}</div>
+          </details>
+        `;
+        wrap.appendChild(el);
+      }
+      c.appendChild(wrap);
+    }
+
+    async function runScan(){
+      const btn = document.getElementById('btnScan');
+      btn.disabled = true; btn.textContent = 'Scanning…';
+      try{
+        const tickers = (document.getElementById('tickers').value || '').trim().split(/\s+/).filter(Boolean);
+        const top_n = parseInt(document.getElementById('topn').value || '5', 10);
+        const min_range_pct = parseFloat(document.getElementById('range').value || '0.03');
+  const use_intraday = !!document.getElementById('intraday').checked;
+        if(tickers.length === 0){ prefill(); }
+        const body = {
+          tickers: tickers.length ? tickers : (document.getElementById('tickers').value.trim().split(/\s+/)),
+          price_min: 3, price_max: 1000,
+          rsi_min: 25, rsi_max: 85,
+          vol_factor_min: 0.8,
+          min_avg_volume: 100000,
+          breakout_lookback: 10,
+          top_n,
+          min_range_pct,
+          use_intraday
+        };
+        const r = await fetch(base + '/api/scan-to-setups', {
+          method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+        });
+        const j = await r.json();
+        renderSetups(j);
+      }catch(e){
+        document.getElementById('results').innerHTML = `<div class="card err">Error: ${e.message||e}</div>`;
+      }finally{
+        btn.disabled = false; btn.textContent = 'Run scan';
+      }
+    }
+
+    // Wire up
+    document.getElementById('btnPrefill').addEventListener('click', (e)=>{ e.preventDefault(); prefill(); });
+    document.getElementById('btnScan').addEventListener('click', (e)=>{ e.preventDefault(); runScan(); });
+    prefill();
+    refreshHealth();
+  </script>
+</body>
+</html>

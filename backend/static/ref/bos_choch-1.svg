@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g stroke="#111827" fill="none">
+    <text x="10" y="18" font-size="12" fill="#374151">BOS / CHOCH</text>
+    <polyline points="30,150 70,130 110,140 150,120 190,130 230,110 270,120 310,100 350,90" stroke="#6b7280"/>
+    <line x1="160" y1="120" x2="160" y2="80" stroke="#9ca3af" stroke-dasharray="4 3"/>
+    <text x="164" y="92" font-size="10" fill="#374151">BOS</text>
+    <line x1="210" y1="130" x2="210" y2="95" stroke="#9ca3af" stroke-dasharray="4 3"/>
+    <text x="214" y="108" font-size="10" fill="#374151">CHOCH</text>
+  </g>
+</svg>

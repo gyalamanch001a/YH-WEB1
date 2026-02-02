@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 220">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g stroke="#111827" fill="none" font-family="sans-serif">
+    <text x="10" y="18" font-size="12" fill="#374151">Risk Checklist</text>
+    <rect x="30" y="40" width="20" height="20" fill="#bbf7d0" stroke="#10b981"/>
+    <text x="60" y="55" font-size="12" fill="#374151">Risk ≤ 1% of equity</text>
+    <rect x="30" y="70" width="20" height="20" fill="#bbf7d0" stroke="#10b981"/>
+    <text x="60" y="85" font-size="12" fill="#374151">Stop based on ATR/structure</text>
+    <rect x="30" y="100" width="20" height="20" fill="#bbf7d0" stroke="#10b981"/>
+    <text x="60" y="115" font-size="12" fill="#374151">R:R ≥ 1.5</text>
+    <rect x="30" y="130" width="20" height="20" fill="#bbf7d0" stroke="#10b981"/>
+    <text x="60" y="145" font-size="12" fill="#374151">Trend/timeframe aligned</text>
+    <rect x="30" y="160" width="20" height="20" fill="#bbf7d0" stroke="#10b981"/>
+    <text x="60" y="175" font-size="12" fill="#374151">No major news/earnings</text>
+  </g>
+</svg>

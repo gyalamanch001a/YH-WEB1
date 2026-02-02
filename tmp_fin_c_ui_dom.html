@@ -1,0 +1,198 @@
+<html lang="en" data-theme="light"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YGH • FIN-C</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body class="light" data-page-mode="static" data-active-tab="fin">
+    <div id="global-progress" class="progress top-progress" style="display: none;"><div class="bar" style="width: 0%;"></div></div>
+    <script>
+      (function(){
+        const m = localStorage.getItem('theme_mode') || 'light';
+        document.documentElement.dataset.theme = m;
+        document.body.className = m;
+      })();
+    </script>
+    <header class="topbar">
+      <div class="brand">YGH</div>
+      <nav class="menu">
+        <a class="menu-item" data-tab="main" href="/">Main</a>
+        <a class="menu-item active" data-tab="fin" href="/static/fin.html">FIN-C</a>
+        <a class="menu-item" data-tab="top" href="/static/top.html">Top Stocks</a>
+        <a class="menu-item" data-tab="news" href="/static/news.html">News Search</a>
+        <a class="menu-item" data-tab="learning" href="/static/learning.html">Learning</a>
+        <a class="menu-item" data-tab="docs" href="/static/docs.html">Docs</a>
+        <a class="menu-item" data-tab="about" href="/static/about.html">About</a>
+        <span style="flex:1"></span>
+        <button id="theme-toggle" class="menu-item" data-tab="_none" title="Toggle dark mode">🌓</button>
+        <a class="menu-item" data-tab="agents" href="/static/agents.html">Agents</a>
+        <a class="menu-item" data-tab="agent-run" href="/static/agent-run.html">Agent Run</a>
+        <a class="menu-item" data-tab="stats" href="/static/stats.html">Stats</a>
+        <a class="menu-item" data-tab="trading-agent" href="/static/trading-agent.html">Trading Agent</a>
+        <a class="menu-item" data-tab="self-learning" href="/static/trading-agent-self-learning.html">Self-Learning</a>
+        <a class="menu-item" data-tab="stock" href="/static/stock.html">Stock</a>
+        <a class="menu-item" data-tab="tickers" href="/static/tickers.html">Tickers</a>
+        <a class="menu-item" data-tab="api" href="/static/api.html">API</a>
+      </nav>
+      <div class="health">
+        <span id="llm-badge" class="badge" title="LLM provider and model">LLM: mock › gpt-4o-mini</span>
+        <span id="stock-mode-pill" class="badge subtle" title="Current API target">API: same-origin</span>
+        <span id="health">OK</span>
+        <div class="llm-switch">
+          <label for="llm-provider" class="sr-only">Provider</label>
+          <select id="llm-provider" title="LLM provider">
+            <option value="mock">Mock</option>
+            <option value="openai">OpenAI</option>
+          </select>
+          <input id="llm-model" placeholder="gpt-4o-mini" title="Model (OpenAI)">
+          <button id="llm-apply" title="Apply LLM settings">Apply</button>
+        </div>
+        <div class="api-switch">
+          <label for="api-target" class="sr-only">API Target</label>
+          <select id="api-target" title="API target">
+            <option value="">same-origin</option>
+            <option value="http://127.0.0.1:8000">127.0.0.1:8000</option>
+            <option value="http://127.0.0.1:8001">127.0.0.1:8001</option>
+          </select>
+          <button id="api-apply" title="Apply API target">Apply</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="tab-fin" class="tab active">
+        <h2>FIN-C</h2>
+        <div class="card">
+          <div class="row">
+            <input id="ticker" placeholder="Ticker (e.g., NVDA)">
+            <select id="period" title="Chart period">
+              <option value="1mo">1 Month</option>
+              <option value="3mo">3 Months</option>
+              <option value="6mo">6 Months</option>
+              <option value="1y">1 Year</option>
+              <option value="5d">5 Days</option>
+              <option value="1d">24 Hours</option>
+            </select>
+            <select id="interval" title="Candle interval">
+              <option value="1h">1H</option>
+              <option value="1d">1D</option>
+              <option value="4h">4H</option>
+              <option value="5m">5M</option>
+            </select>
+            <button id="fetch-quote">Live Quote</button>
+            <button id="db-upsert">Update DB</button>
+            <button id="run-forecast">Forecast</button>
+            <button id="fetch-setups">Scan to Setups</button>
+            <button id="fetch-levels">Get Levels</button>
+            <button id="fetch-finviz" title="Fetch Finviz snapshot">Finviz Snapshot</button>
+            <button id="top10-refresh" title="Refresh Top 10 lists">Top 10</button>
+          </div>
+          <div class="row" style="gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button class="subtab-btn" data-subtab="details">Details</button>
+            <button class="subtab-btn" data-subtab="summary">Summary</button>
+            <button class="subtab-btn" data-subtab="news">News</button>
+            <button class="subtab-btn" data-subtab="chart">Chart</button>
+            <button class="subtab-btn" data-subtab="statistics">Statistics</button>
+            <button class="subtab-btn" data-subtab="profile">Profile</button>
+            <button class="subtab-btn" data-subtab="financials">Financials</button>
+            <button class="subtab-btn" data-subtab="holdings">Holdings</button>
+            <button class="subtab-btn" data-subtab="analysis">Analysis</button>
+          </div>
+          <div id="finc-results" class="table-wrap">Select a sub-tab to view data…</div>
+          <div id="finc-chart-wrap" class="card" style="display:none;">
+            <div class="row" style="gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <label class="meta" for="chart-period" style="min-width:70px;">Range</label>
+              <select id="chart-period" title="Chart range">
+                <option value="1d">24H</option>
+                <option value="12h">12H</option>
+                <option value="6h">6H</option>
+                <option value="4h">4H</option>
+                <option value="5d">5D</option>
+                <option value="1mo" selected="">1M</option>
+                <option value="3mo">3M</option>
+                <option value="6mo">6M</option>
+                <option value="1y">1Y</option>
+                <option value="2y">2Y</option>
+                <option value="max">Max</option>
+              </select>
+              <label class="meta" for="chart-interval" style="min-width:70px;">Interval</label>
+              <select id="chart-interval" title="Candle interval">
+                <option value="1m">1M</option>
+                <option value="2m">2M</option>
+                <option value="5m">5M</option>
+                <option value="10m">10M</option>
+                <option value="15m">15M</option>
+                <option value="30m">30M</option>
+                <option value="1h">1H</option>
+                <option value="1d" selected="">1D</option>
+              </select>
+              <label class="meta" for="chart-use-db" style="min-width:80px;">Use DB</label>
+              <input id="chart-use-db" type="checkbox" title="Render chart directly from SQLite cache">
+              <label class="meta" for="chart-live" style="min-width:60px;">Live</label>
+              <input id="chart-live" type="checkbox" title="Auto-refresh chart">
+              <select id="chart-live-freq" title="Live refresh interval" style="min-width:80px;">
+                <option value="5">5s</option>
+                <option value="10">10s</option>
+                <option value="15" selected="">15s</option>
+                <option value="30">30s</option>
+                <option value="60">60s</option>
+              </select>
+              <label class="meta" for="chart-institutional" style="min-width:110px;">Institutional</label>
+              <input id="chart-institutional" type="checkbox" title="Show institutional knowledge beside the chart" checked="">
+              <button id="chart-update" title="Update chart">Update Chart</button>
+              <button id="chart-clear-cache" title="Clear local chart cache">Clear Cache</button>
+            </div>
+            <div id="finc-chart-status" class="meta"></div>
+            <div id="finc-chart-ohlc" class="meta"></div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-start; margin-top:8px;">
+              <div style="flex:2 1 420px; min-width:360px;">
+                <canvas id="finc-chart" height="220"></canvas>
+              </div>
+              <div id="finc-institutional-wrap" class="card" style="flex: 1 1 260px; min-width: 240px; padding: 16px;">
+                <div id="institutional-summary" style="margin-bottom:16px;">
+                  <h3 style="margin-top:0;">Institutional Knowledge</h3>
+                  <div class="meta">Run Live Quote to surface institutional activity beside the chart.</div>
+                </div>
+                <div id="institutional-top-holders">
+                  <h3 style="margin-top:0;">Investor Blocks</h3>
+                  <div class="meta">Holdings will appear here once fetched.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid two" style="margin-top:12px;">
+          <div class="card">
+            <h3>Top 10 Bullish</h3>
+            <div class="row" style="gap:6px; margin-bottom:6px; flex-wrap:wrap; align-items:center;">
+              <label for="top10-op" class="meta" style="min-width:90px;">Price filter</label>
+              <select id="top10-op" title="Price comparison" style="min-width:80px;">
+                <option value="">Any</option>
+                <option value="lt">&lt;</option>
+                <option value="gt">&gt;</option>
+                <option value="eq">=</option>
+              </select>
+              <input id="top10-price" type="number" step="0.01" placeholder="Price" style="width:110px;">
+              <button id="top10-apply" title="Apply price filter">Apply</button>
+              <span id="top10-filter-pill" class="badge subtle" style="display:none;"></span>
+            </div>
+            <div class="meta" style="margin-bottom:4px;">Use the Top Stocks tab for the fuller screener.</div>
+            <div id="top10-bullish" class="table-wrap">(loading…)</div>
+            <div id="top10-bullish-status" class="meta subtle" style="margin-top:6px;">Waiting for data…</div>
+          </div>
+          <div class="card">
+            <h3>Top 10 Bearish</h3>
+            <div id="top10-bearish" class="table-wrap">(loading…)</div>
+            <div id="top10-bearish-status" class="meta subtle" style="margin-top:6px;">Waiting for data…</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@0.2.1/dist/chartjs-chart-financial.min.js"></script>
+  <script src="/static/app.js?v=finc-fix-20260201c"></script>
+  
+
+</body></html>

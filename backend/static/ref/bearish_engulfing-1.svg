@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   version="1.1"
+   width="382"
+   height="599"
+   id="svg2">
+  <defs
+     id="defs4" />
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+        <cc:license
+           rdf:resource="http://creativecommons.org/licenses/publicdomain/" />
+      </cc:Work>
+      <cc:License
+         rdf:about="http://creativecommons.org/licenses/publicdomain/">
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#Reproduction" />
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#Distribution" />
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#DerivativeWorks" />
+      </cc:License>
+    </rdf:RDF>
+  </metadata>
+  <g
+     id="layer2"
+     style="display:inline">
+    <rect
+       width="8"
+       height="173"
+       x="42"
+       y="423"
+       id="rect2999"
+       style="fill:#000000;fill-opacity:1;stroke:none" />
+    <rect
+       width="8"
+       height="173"
+       x="108"
+       y="361"
+       id="rect3771"
+       style="fill:#000000;fill-opacity:1;stroke:none;display:inline" />
+    <rect
+       width="8"
+       height="172"
+       x="174"
+       y="305"
+       id="rect3779"
+       style="fill:#000000;fill-opacity:1;stroke:none;display:inline" />
+    <rect
+       width="8"
+       height="40"
+       x="240"
+       y="110.99998"
+       id="rect3785"
+       style="fill:#000000;fill-opacity:1;stroke:none;display:inline" />
+    <rect
+       width="60"
+       height="5"
+       x="214"
+       y="151"
+       id="rect3787"
+       style="fill:#000000;fill-opacity:1;stroke:none;display:inline" />
+    <rect
+       width="8"
+       height="40"
+       x="240"
+       y="-357"
+       transform="scale(1,-1)"
+       id="rect3789"
+       style="fill:#000000;fill-opacity:1;stroke:none;display:inline" />
+    <rect
+       width="60"
+       height="5"
+       x="214"
+       y="-317"
+       transform="scale(1,-1)"
+       id="rect3791"
+       style="fill:#000000;fill-opacity:1;stroke:none;display:inline" />
+    <rect
+       width="8"
+       height="156"
+       x="214"
+       y="156"
+       id="rect3793"
+       style="fill:#000000;fill-opacity:1;stroke:none;display:inline" />
+    <rect
+       width="8"
+       height="76"
+       x="332"
+       y="391"
+       id="rect3799"
+       style="fill:#000000;fill-opacity:1;stroke:none;display:inline" />
+    <rect
+       width="60"
+       height="308"
+       x="306"
+       y="83"
+       id="rect3801"
+       style="fill:#000000;fill-opacity:1;stroke:none;display:inline" />
+    <rect
+       width="8"
+       height="76"
+       x="332"
+       y="7"
+       id="rect3803"
+       style="fill:#000000;fill-opacity:1;stroke:none;display:inline" />
+    <rect
+       width="8"
+       height="156"
+       x="266"
+       y="156"
+       id="rect3880"
+       style="fill:#000000;fill-opacity:1;stroke:none;display:inline" />
+  </g>
+</svg>

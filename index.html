@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>YGH</title>
+        <link rel="stylesheet" href="/static/styles.css" />
+        <style>
+            .spinner { display:none; width:14px; height:14px; border:2px solid var(--border); border-top-color: var(--accent); border-radius:50%; animation: spin 0.8s linear infinite; vertical-align: middle; margin-left:8px; }
+            @keyframes spin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
+        </style>
+    </head>
+    <body class="light" data-page-mode="static" data-active-tab="main">
+        <div id="global-progress" class="progress top-progress" style="display:none;"><div class="bar"></div></div>
+        <script>
+            (function(){
+                const m = localStorage.getItem('theme_mode') || 'light';
+                document.documentElement.dataset.theme = m;
+                document.body.className = m;
+            })();
+        </script>
+        <header class="topbar">
+    <div class="brand">YGH</div>
+    <nav class="menu">
+        <a class="menu-item active" data-tab="main" href="/">Main</a>
+        <a class="menu-item" data-tab="fin" href="/static/fin.html">FIN-C</a>
+        <a class="menu-item" data-tab="news" href="/static/news.html">News Search</a>
+        <a class="menu-item" data-tab="learning" href="/static/learning.html">Learning</a>
+        <a class="menu-item" data-tab="docs" href="/static/docs.html">Docs</a>
+        <a class="menu-item" data-tab="about" href="/static/about.html">About</a>
+        <span style="flex:1"></span>
+        <button id="theme-toggle" class="menu-item" data-tab="_none" title="Toggle dark mode">🌓</button>
+        <a class="menu-item" data-tab="agents" href="/static/agents.html">Agents</a>
+        <a class="menu-item" data-tab="agent-run" href="/static/agent-run.html">Agent Run</a>
+        <a class="menu-item" data-tab="stats" href="/static/stats.html">Stats</a>
+        <a class="menu-item" data-tab="stock" href="/static/stock.html">Stock</a>
+        <a class="menu-item" data-tab="api" href="/static/api.html">API</a>
+        <a class="menu-item" data-tab="market" href="/static/market.html">Market</a>
+            </nav>
+            <div class="health">
+                <span id="llm-badge" class="badge" title="LLM provider and model">LLM: …</span>
+                <span id="stock-mode-pill" class="badge subtle" title="Current stock data mode">Stock mode: …</span>
+                <span id="health">Checking…</span>
+                <div class="llm-switch">
+                    <label for="llm-provider" class="sr-only">Provider</label>
+                    <select id="llm-provider" title="LLM provider">
+                        <option value="mock">Mock</option>
+                        <option value="openai">OpenAI</option>
+                    </select>
+                    <input id="llm-model" placeholder="gpt-4o-mini" title="Model (OpenAI)" />
+                    <button id="llm-apply" title="Apply LLM settings">Apply</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <section id="tab-main" class="tab active">
+                <h2>AI Search</h2>
+    <form id="search-form" class="card form-grid">
+                    <label>
+                        Query
+                        <textarea id="search-query" rows="3" placeholder="Ask anything…"></textarea>
+                    </label>
+                    <label class="row">
+                        <input type="checkbox" id="search-summarize" checked /> Summarize sources
+                    </label>
+                    <div class="row actions">
+                        <button type="submit">Search</button>
+                        <button type="button" id="search-repeat" class="secondary" style="display:none; margin-left:6px;">Repeat last</button>
+                        <span id="search-spinner" class="spinner" aria-hidden="true"></span>
+                        <button type="button" id="search-clear" class="secondary" style="margin-left:6px;">Clear results</button>
+                    </div>
+                </form>
+                <div id="search-out" class="card">
+                    <div class="meta" id="search-meta"></div>
+                    <article id="search-answer" class="answer"></article>
+                    <h4>Sources</h4>
+                    <ul id="search-sources" class="list"></ul>
+                    <h4>Follow-ups</h4>
+                    <ul id="search-followups" class="chips"></ul>
+                </div>
+            </section>
+        </main>
+
+    <script src="/static/app.js?v=dev"></script>
+    </body>
+</html>

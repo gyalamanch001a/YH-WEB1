@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g stroke="#111827" fill="none">
+    <text x="10" y="18" font-size="12" fill="#374151">3-Bar Play</text>
+    <rect x="60" y="120" width="30" height="60" fill="#10b981" stroke="#065f46"/>
+    <rect x="100" y="130" width="30" height="50" fill="#9ca3af" stroke="#6b7280"/>
+    <rect x="140" y="110" width="30" height="70" fill="#10b981" stroke="#065f46"/>
+    <text x="190" y="110" font-size="10" fill="#374151">Strong bar, small pause, continuation</text>
+  </g>
+</svg>

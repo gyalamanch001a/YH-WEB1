@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g stroke="#111827" fill="none">
+    <!-- Flag -->
+    <polyline points="20,140 80,110 140,80" stroke="#10b981" stroke-width="3"/>
+    <rect x="140" y="82" width="60" height="20" fill="none" stroke="#6b7280"/>
+    <text x="120" y="72" font-size="10" fill="#374151">Bull flag</text>
+
+    <!-- Channel pullback -->
+    <polyline points="200,140 240,120 280,100 320,80" stroke="#10b981" stroke-width="3"/>
+    <polyline points="200,128 240,108 280,88 320,68" stroke="#9ca3af"/>
+    <polyline points="200,152 240,132 280,112 320,92" stroke="#9ca3af"/>
+    <text x="230" y="72" font-size="10" fill="#374151">Channel pullback</text>
+  </g>
+</svg>

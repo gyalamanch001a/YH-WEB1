@@ -1,0 +1,788 @@
+{
+  "patterns": [
+    {
+      "key": "bullish_engulfing",
+      "name": "Bullish Engulfing",
+      "bias": "bullish",
+      "kind": "reversal",
+      "structure": "two-candle",
+      "description": "A small red candle followed by a larger green candle whose body fully engulfs the prior body. Often after a down move, indicating buyers taking control.",
+      "examples": [
+        {
+          "title": "Illustration",
+          "img": "/static/ref/bullish_engulfing-1.svg"
+        }
+      ],
+      "refs": [
+        {
+          "title": "Investopedia - Bullish Engulfing"
+        }
+      ]
+    },
+    {
+      "key": "bearish_engulfing",
+      "name": "Bearish Engulfing",
+      "bias": "bearish",
+      "kind": "reversal",
+      "structure": "two-candle",
+      "description": "A small green candle followed by a larger red candle that engulfs it. Appears after an up swing, suggesting sellers overwhelm buyers.",
+      "examples": [
+        {
+          "title": "Illustration",
+          "img": "/static/ref/bearish_engulfing-1.svg"
+        }
+      ],
+      "refs": [
+        {
+          "title": "Investopedia - Bearish Engulfing"
+        }
+      ]
+    },
+    {
+      "key": "hammer",
+      "name": "Hammer",
+      "bias": "bullish",
+      "kind": "reversal",
+      "structure": "single-candle",
+      "description": "Small real body near the top with long lower shadow and little to no upper shadow, after a decline. Shows rejection of lower prices.",
+      "examples": [
+        {
+          "title": "Illustration",
+          "img": "/static/ref/hammer-1.svg"
+        },
+        {
+          "title": "Diagram",
+          "img": "/static/ref/hammer-2.svg"
+        }
+      ],
+      "refs": [
+        {
+          "title": "StockCharts - Hammer"
+        }
+      ]
+    },
+    {
+      "key": "shooting_star",
+      "name": "Shooting Star",
+      "bias": "bearish",
+      "kind": "reversal",
+      "structure": "single-candle",
+      "description": "Small real body near the low with long upper shadow and little to no lower shadow, after an advance. Shows rejection of higher prices.",
+      "examples": [
+        {
+          "title": "Illustration",
+          "img": "/static/ref/shooting_star-1.svg"
+        }
+      ],
+      "refs": [
+        {
+          "title": "StockCharts - Shooting Star"
+        }
+      ]
+    },
+    {
+      "key": "morning_star",
+      "name": "Morning Star",
+      "bias": "bullish",
+      "kind": "reversal",
+      "structure": "three-candle",
+      "description": "Three-candle pattern: long red, small indecision (gap possible), then strong green into the body of the first. Signals exhaustion of sellers.",
+      "examples": [
+        {
+          "title": "Illustration",
+          "img": "/static/ref/morning_star-1.svg"
+        }
+      ],
+      "refs": [
+        {
+          "title": "Investopedia - Morning Star"
+        }
+      ]
+    },
+    {
+      "key": "evening_star",
+      "name": "Evening Star",
+      "bias": "bearish",
+      "kind": "reversal",
+      "structure": "three-candle",
+      "description": "Three-candle pattern: strong green, small indecision near the top, then strong red into the body of the first. Suggests buyers are exhausted.",
+      "examples": [
+        {
+          "title": "Illustration",
+          "img": "/static/ref/evening_star-1.svg"
+        }
+      ],
+      "refs": [
+        {
+          "title": "Investopedia - Evening Star"
+        }
+      ]
+    },
+    {
+      "key": "doji",
+      "name": "Doji",
+      "bias": "neutral",
+      "kind": "indecision",
+      "structure": "single-candle",
+      "description": "Open and close are nearly equal. Context matters: after sharp moves, a doji may precede a reversal or consolidation.",
+      "examples": [
+        {
+          "title": "Neutral Doji",
+          "img": "/static/ref/doji-1.svg"
+        },
+        {
+          "title": "Dragonfly Doji",
+          "img": "/static/ref/doji-2.svg"
+        },
+        {
+          "title": "Gravestone Doji",
+          "img": "/static/ref/doji-3.svg"
+        }
+      ],
+      "refs": [
+        {
+          "title": "Investopedia - Doji"
+        }
+      ]
+    },
+    {
+      "key": "piercing_line",
+      "name": "Piercing Line",
+      "bias": "bullish",
+      "kind": "reversal",
+      "structure": "two-candle",
+      "description": "After a long down candle, the next opens below prior low and closes at least halfway into the prior body.",
+      "examples": [
+        {
+          "title": "Diagram",
+          "img": "/static/ref/piercing_line-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "tweezer_bottom",
+      "name": "Tweezer Bottoms",
+      "bias": "bullish",
+      "kind": "reversal",
+      "structure": "two-candle",
+      "description": "Two candles with similar lows, signaling a potential bottom and reversal.",
+      "examples": [
+        {
+          "title": "Diagram",
+          "img": "/static/ref/tweezer_bottom-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "tweezer_top",
+      "name": "Tweezer Tops",
+      "bias": "bearish",
+      "kind": "reversal",
+      "structure": "two-candle",
+      "description": "Two candles with similar highs, signaling potential exhaustion and reversal down.",
+      "examples": [
+        {
+          "title": "Diagram",
+          "img": "/static/ref/tweezer_top-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "engulfing_pair",
+      "name": "Engulfing (pair)",
+      "bias": "neutral",
+      "kind": "reversal",
+      "structure": "two-candle",
+      "description": "Side-by-side view of bullish and bearish engulfing for quick comparison.",
+      "examples": [
+        {
+          "title": "Bullish & Bearish",
+          "img": "/static/ref/engulfing_pair-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "trend_transition_signals",
+      "name": "Trend Transition Signals",
+      "bias": "neutral",
+      "kind": "trend",
+      "structure": "multi-bar",
+      "description": "From strong trend to weakening: smaller bodies, longer wicks, then decisive opposite candle.",
+      "examples": [
+        {
+          "title": "Diagram",
+          "img": "/static/ref/trend_transition_signals-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "flag_bull",
+      "name": "Bull Flag",
+      "bias": "bullish",
+      "kind": "continuation",
+      "structure": "multi-bar",
+      "description": "Strong run-up (flagpole) followed by a downward or sideways channel that consolidates before a continuation breakout.",
+      "examples": [
+        {
+          "title": "Diagram",
+          "img": "/static/ref/flag_bull-1.svg"
+        }
+      ],
+      "refs": [
+        {
+          "title": "Investopedia - Bull Flag"
+        }
+      ]
+    },
+    {
+      "key": "flag_bear",
+      "name": "Bear Flag",
+      "bias": "bearish",
+      "kind": "continuation",
+      "structure": "multi-bar",
+      "description": "Strong sell-off followed by a tight upward/sideways channel that often breaks lower to continue the trend.",
+      "examples": [
+        {
+          "title": "Bear Pennant",
+          "img": "/static/ref/flag_bear-1.jpg"
+        }
+      ],
+      "refs": [
+        {
+          "title": "Investopedia - Bear Flag"
+        }
+      ]
+    },
+    {
+      "key": "cup_handle",
+      "name": "Cup and Handle",
+      "bias": "bullish",
+      "kind": "continuation",
+      "structure": "multi-bar",
+      "description": "Rounded U-shaped base followed by a shallow pullback (handle) that leads to a breakout to new highs.",
+      "examples": [
+        {
+          "title": "Illustration",
+          "img": "/static/ref/cup_handle-1.svg"
+        }
+      ],
+      "refs": [
+        {
+          "title": "Investopedia - Cup and Handle"
+        }
+      ]
+    },
+    {
+      "key": "head_shoulders",
+      "name": "Head and Shoulders",
+      "bias": "bearish",
+      "kind": "reversal",
+      "structure": "multi-bar",
+      "description": "Left shoulder, higher head, and right shoulder against a neckline. Break below the neckline confirms the pattern.",
+      "examples": [
+        {
+          "title": "Illustration",
+          "img": "/static/ref/head_shoulders-1.svg"
+        }
+      ],
+      "refs": [
+        {
+          "title": "Investopedia - Head and Shoulders"
+        }
+      ]
+    },
+    {
+      "key": "trend_pullback_entry",
+      "name": "Trend Pullback Entry",
+      "bias": "bullish",
+      "kind": "strategy",
+      "structure": "multi-bar",
+      "description": "Enter in the direction of the uptrend on a shallow pullback toward prior breakout/MA with tight risk below the swing low.",
+      "examples": [
+        {
+          "title": "Pullback entry zone",
+          "img": "/static/ref/trend_pullback_entry-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "trend_breakout_entry",
+      "name": "Trend Breakout Entry",
+      "bias": "bullish",
+      "kind": "strategy",
+      "structure": "multi-bar",
+      "description": "Buy through well-defined resistance in an existing uptrend; place stop below breakout area and aim for measured move.",
+      "examples": [
+        {
+          "title": "Breakout above resistance",
+          "img": "/static/ref/trend_breakout_entry-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "trend_trailing_exit",
+      "name": "Trailing Exit (MA/ATR)",
+      "bias": "neutral",
+      "kind": "risk",
+      "structure": "multi-bar",
+      "description": "Ride the trend while price stays above a trailing metric (e.g., 20-EMA or ATR band); exit on close below.",
+      "examples": [
+        {
+          "title": "Exit when close < trail",
+          "img": "/static/ref/trend_trailing_exit-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "risk_atr_stop",
+      "name": "ATR-Based Stop & Targets",
+      "bias": "neutral",
+      "kind": "risk",
+      "structure": "multi-bar",
+      "description": "Set stop a fixed ATR below entry to normalize volatility; target at least 1.5R to 2R for favorable risk/reward.",
+      "examples": [
+        {
+          "title": "1 ATR stop, 1.5R target",
+          "img": "/static/ref/risk_atr_stop-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "risk_position_sizing",
+      "name": "Position Sizing by Risk",
+      "bias": "neutral",
+      "kind": "risk",
+      "structure": "multi-bar",
+      "description": "Adjust position size so the dollar loss at stop equals your chosen account risk (e.g., 1%). Smaller risk → smaller size.",
+      "examples": [
+        {
+          "title": "Risk-based sizing",
+          "img": "/static/ref/risk_position_sizing-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "candlesticks_intro_basics",
+      "name": "Candlesticks: Basics",
+      "bias": "neutral",
+      "kind": "intro",
+      "structure": "single-candle",
+      "description": "Anatomy of bullish and bearish candles: bodies show open→close, wicks show high/low.",
+      "examples": [
+        {
+          "title": "Bullish vs Bearish",
+          "img": "/static/ref/candlesticks_intro_basics-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "swing_trend_structure",
+      "name": "Swing Trend Structure",
+      "bias": "bullish",
+      "kind": "trend",
+      "structure": "multi-bar",
+      "description": "Uptrend identified by higher highs and higher lows. Look to buy pullbacks within this structure.",
+      "examples": [
+        {
+          "title": "HH/HL progression",
+          "img": "/static/ref/swing_trend_structure-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "pullback_flags_vs_channels",
+      "name": "Pullbacks: Flags vs Channels",
+      "bias": "neutral",
+      "kind": "continuation",
+      "structure": "multi-bar",
+      "description": "Continuation patterns during trends: tight flag consolidation or broader channel pullback before resumption.",
+      "examples": [
+        {
+          "title": "Flag and channel examples",
+          "img": "/static/ref/pullback_flags_vs_channels-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "vwap_pullback_entry",
+      "name": "VWAP/EMA Pullback Entry",
+      "bias": "bullish",
+      "kind": "strategy",
+      "structure": "multi-bar",
+      "description": "In uptrends, buy pullbacks to VWAP/EMA with a stop below the reaction low.",
+      "examples": [
+        {
+          "title": "Pullback to VWAP/EMA",
+          "img": "/static/ref/vwap_pullback_entry-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "mtf_alignment",
+      "name": "Multi-Timeframe Alignment",
+      "bias": "bullish",
+      "kind": "trend",
+      "structure": "multi-bar",
+      "description": "Align entries on the lower timeframe with the higher timeframe trend for higher probability setups.",
+      "examples": [
+        {
+          "title": "HTF trend, LTF entry",
+          "img": "/static/ref/mtf_alignment-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "failed_breakout",
+      "name": "Failed Breakout Reversal",
+      "bias": "bearish",
+      "kind": "reversal",
+      "structure": "multi-bar",
+      "description": "A brief push above resistance that quickly reverses back below—often a fade/short signal.",
+      "examples": [
+        {
+          "title": "Breakout fails and reverses",
+          "img": "/static/ref/failed_breakout-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "mean_reversion_bounce",
+      "name": "Mean Reversion Bounce",
+      "bias": "bullish",
+      "kind": "reversion",
+      "structure": "multi-bar",
+      "description": "After an overshoot below the mean (e.g., moving average), look for stabilization and bounce back toward the mean.",
+      "examples": [
+        {
+          "title": "Overshoot then revert",
+          "img": "/static/ref/mean_reversion_bounce-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "break_retest_entry",
+      "name": "Break and Retest Entry",
+      "bias": "bullish",
+      "kind": "strategy",
+      "structure": "multi-bar",
+      "description": "Price breaks resistance, then retests it as support; enter on the successful retest with stop below.",
+      "examples": [
+        {
+          "title": "Retest of broken resistance",
+          "img": "/static/ref/break_retest_entry-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "orb_opening_range_breakout",
+      "name": "Opening Range Breakout (ORB)",
+      "bias": "bullish",
+      "kind": "intraday",
+      "structure": "multi-bar",
+      "description": "Trade a break above the opening range high after the first minutes of the session.",
+      "examples": [
+        {
+          "title": "ORB above range high",
+          "img": "/static/ref/orb_opening_range_breakout-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "vwap_bands",
+      "name": "VWAP Bands",
+      "bias": "neutral",
+      "kind": "intraday",
+      "structure": "multi-bar",
+      "description": "VWAP with ± standard deviation bands to assess mean and extensions.",
+      "examples": [
+        {
+          "title": "VWAP with bands",
+          "img": "/static/ref/vwap_bands-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "rsi_divergence",
+      "name": "RSI Divergence",
+      "bias": "bearish",
+      "kind": "reversal",
+      "structure": "multi-bar",
+      "description": "Momentum (RSI) makes lower highs while price makes higher highs—risk of reversal grows.",
+      "examples": [
+        {
+          "title": "Lower-high RSI vs higher-high price",
+          "img": "/static/ref/rsi_divergence-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "ema_crossover",
+      "name": "EMA Crossover",
+      "bias": "bullish",
+      "kind": "trend",
+      "structure": "multi-bar",
+      "description": "Faster EMA crossing above slower EMA signals a potential uptrend shift.",
+      "examples": [
+        {
+          "title": "Bullish EMA cross",
+          "img": "/static/ref/ema_crossover-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "fibonacci_retracement",
+      "name": "Fibonacci Retracement",
+      "bias": "neutral",
+      "kind": "tools",
+      "structure": "multi-bar",
+      "description": "Common pullback zones at 38.2%, 50%, and 61.8% during trends.",
+      "examples": [
+        {
+          "title": "Fib zones on trend leg",
+          "img": "/static/ref/fibonacci_retracement-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "supply_demand_zones",
+      "name": "Supply / Demand Zones",
+      "bias": "neutral",
+      "kind": "price-action",
+      "structure": "multi-bar",
+      "description": "Areas where significant selling (supply) or buying (demand) occurred may act as resistance/support.",
+      "examples": [
+        {
+          "title": "Supply and demand blocks",
+          "img": "/static/ref/supply_demand_zones-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "liquidity_sweep",
+      "name": "Liquidity Sweep",
+      "bias": "bearish",
+      "kind": "reversal",
+      "structure": "multi-bar",
+      "description": "A stop run above equal highs or below equal lows that swiftly reverses.",
+      "examples": [
+        {
+          "title": "Sweep above highs",
+          "img": "/static/ref/liquidity_sweep-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "trendline_breakout",
+      "name": "Trendline Breakout",
+      "bias": "bullish",
+      "kind": "trend",
+      "structure": "multi-bar",
+      "description": "Price breaks through a well-respected trendline; often used with retest for confirmation.",
+      "examples": [
+        {
+          "title": "Breakout through trendline",
+          "img": "/static/ref/trendline_breakout-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "inside_outside_bar",
+      "name": "Inside / Outside Bar",
+      "bias": "neutral",
+      "kind": "price-action",
+      "structure": "two-candle",
+      "description": "Inside bar: range within prior bar; Outside bar: range engulfs prior bar—both context-sensitive.",
+      "examples": [
+        {
+          "title": "Inside vs outside bar",
+          "img": "/static/ref/inside_outside_bar-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "three_bar_play",
+      "name": "3-Bar Play",
+      "bias": "bullish",
+      "kind": "continuation",
+      "structure": "three-candle",
+      "description": "Strong momentum bar, small consolidation bar, then continuation bar through the high.",
+      "examples": [
+        {
+          "title": "Strong-pause-go sequence",
+          "img": "/static/ref/three_bar_play-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "bos_choch",
+      "name": "BOS / CHOCH",
+      "bias": "neutral",
+      "kind": "structure",
+      "structure": "multi-bar",
+      "description": "Break of structure (BOS) and change of character (CHOCH) to mark shifts in trend structure.",
+      "examples": [
+        {
+          "title": "Structure shift markers",
+          "img": "/static/ref/bos_choch-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "fair_value_gap",
+      "name": "Fair Value Gap (FVG)",
+      "bias": "neutral",
+      "kind": "price-action",
+      "structure": "multi-bar",
+      "description": "Inefficiency/gap between candles that price may later rebalance into.",
+      "examples": [
+        {
+          "title": "FVG block",
+          "img": "/static/ref/fair_value_gap-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "opening_range_breakdown",
+      "name": "Opening Range Breakdown",
+      "bias": "bearish",
+      "kind": "intraday",
+      "structure": "multi-bar",
+      "description": "Trade a break below the opening range low after the first minutes of the session.",
+      "examples": [
+        {
+          "title": "Breakdown below range low",
+          "img": "/static/ref/opening_range_breakdown-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "anchored_vwap",
+      "name": "Anchored VWAP",
+      "bias": "neutral",
+      "kind": "tools",
+      "structure": "multi-bar",
+      "description": "VWAP anchored to a key swing/earnings day to measure average price since that event.",
+      "examples": [
+        {
+          "title": "Anchored to swing",
+          "img": "/static/ref/anchored_vwap-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "ema_20_50_pullback",
+      "name": "20/50 EMA Pullback",
+      "bias": "bullish",
+      "kind": "trend",
+      "structure": "multi-bar",
+      "description": "Pullback toward the 20/50 EMA zone within an uptrend for continuation entries.",
+      "examples": [
+        {
+          "title": "20/50 EMA zone",
+          "img": "/static/ref/ema_20_50_pullback-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "risk_checklist",
+      "name": "Risk Checklist",
+      "bias": "neutral",
+      "kind": "risk",
+      "structure": "multi-bar",
+      "description": "Pre-trade checklist: position risk, stop placement, R:R, higher timeframe alignment, and event risk.",
+      "examples": [
+        {
+          "title": "Checklist items",
+          "img": "/static/ref/risk_checklist-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "candlestick_patterns_overview",
+      "name": "Candlestick Patterns (Overview)",
+      "bias": "neutral",
+      "kind": "intro",
+      "structure": "multi-bar",
+      "description": "An overview of candle anatomy and common bullish/neutral/bearish patterns.",
+      "examples": [
+        {
+          "title": "Patterns overview",
+          "img": "/static/ref/candlestick_patterns_overview-1.svg"
+        }
+      ],
+      "refs": []
+    },
+    {
+      "key": "hedge_fund_strategies_overview",
+      "name": "Hedge Fund Strategies (Overview)",
+      "bias": "neutral",
+      "kind": "framework",
+      "structure": "multi-bar",
+      "description": "Common top-fund sleeves: Long/Short Equity, Global Macro, Quant/Stat Arb, Event-Driven, Credit/Relative Value, Multi-Strategy.",
+      "examples": [
+        {
+          "title": "Strategy buckets overview",
+          "img": "/static/ref/hedge_fund_strategies_overview-1.svg"
+        }
+      ],
+      "refs": [
+        {
+          "title": "Top HF strategies: L/S, Macro, StatArb, Event, Credit, Multi"
+        }
+      ]
+    },
+    {
+      "key": "black_swan_tail_risk",
+      "name": "Black Swan / Tail-Risk",
+      "bias": "neutral",
+      "kind": "risk",
+      "structure": "multi-bar",
+      "description": "Barbell allocation and long-convexity hedges to protect against extreme left-tail events; focus on cost control and monetization rules.",
+      "examples": [
+        {
+          "title": "Tail-risk concept sketch",
+          "img": "/static/ref/black_swan_tail_risk-1.svg"
+        }
+      ],
+      "refs": [
+        {
+          "title": "Tail hedging: barbell, convexity, crisis alpha"
+        }
+      ]
+    }
+  ]
+}

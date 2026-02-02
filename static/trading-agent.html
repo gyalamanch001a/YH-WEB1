@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YGH • Trading Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="light" data-page-mode="static" data-active-tab="trading-agent">
+    <div id="global-progress" class="progress top-progress" style="display:none;"><div class="bar"></div></div>
+    <script>
+      (function(){
+        const m = localStorage.getItem('theme_mode') || 'light';
+        document.documentElement.dataset.theme = m;
+        document.body.className = m;
+      })();
+    </script>
+    <header class="topbar">
+      <div class="brand">YGH</div>
+      <nav class="menu">
+        <a class="menu-item" data-tab="main" href="/">Main</a>
+        <a class="menu-item" data-tab="fin" href="/static/fin.html">FIN-C</a>
+        <a class="menu-item" data-tab="top" href="/static/top.html">Top Stocks</a>
+        <a class="menu-item" data-tab="news" href="/static/news.html">News Search</a>
+        <a class="menu-item" data-tab="learning" href="/static/learning.html">Learning</a>
+        <a class="menu-item" data-tab="docs" href="/static/docs.html">Docs</a>
+        <a class="menu-item" data-tab="about" href="/static/about.html">About</a>
+        <a class="menu-item active" data-tab="trading-agent" href="/static/trading-agent.html">Trading Agent</a>
+        <span style="flex:1"></span>
+        <button id="theme-toggle" class="menu-item" data-tab="_none" title="Toggle dark mode">🌓</button>
+        <a class="menu-item" data-tab="agents" href="/static/agents.html">Agents</a>
+        <a class="menu-item" data-tab="agent-run" href="/static/agent-run.html">Agent Run</a>
+        <a class="menu-item" data-tab="stats" href="/static/stats.html">Stats</a>
+        <a class="menu-item" data-tab="stock" href="/static/stock.html">Stock</a>
+        <a class="menu-item" data-tab="tickers" href="/static/tickers.html">Tickers</a>
+        <a class="menu-item" data-tab="api" href="/static/api.html">API</a>
+        <a class="menu-item" data-tab="self-learning" href="/static/trading-agent-self-learning.html">Self-Learning</a>
+      </nav>
+      <div class="health">
+        <span id="llm-badge" class="badge" title="LLM provider and model">LLM: …</span>
+        <span id="stock-mode-pill" class="badge subtle" title="Current API target">API: …</span>
+        <span id="health">Checking…</span>
+        <div class="llm-switch">
+          <label for="llm-provider" class="sr-only">Provider</label>
+          <select id="llm-provider" title="LLM provider">
+            <option value="mock">Mock</option>
+            <option value="openai">OpenAI</option>
+          </select>
+          <input id="llm-model" placeholder="gpt-4o-mini" title="Model (OpenAI)" />
+          <button id="llm-apply" title="Apply LLM settings">Apply</button>
+        </div>
+        <div class="api-switch">
+          <label for="api-target" class="sr-only">API Target</label>
+          <select id="api-target" title="API target">
+            <option value="">same-origin</option>
+            <option value="http://127.0.0.1:8000">127.0.0.1:8000</option>
+            <option value="http://127.0.0.1:8001">127.0.0.1:8001</option>
+          </select>
+          <button id="api-apply" title="Apply API target">Apply</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="tab active" id="tab-trading-agent">
+        <h2>Trading Agent</h2>
+        <div class="card" style="margin-bottom:12px;">
+          <p class="meta">
+            Live intraday agent pulling yfinance snapshots; ranks by ADR% with volume screen. Configure universe and filters, then run.
+          </p>
+          <div class="grid two" style="gap:12px; align-items:flex-start;">
+            <div class="field-group">
+              <label for="ta-tickers">Tickers (comma/space separated)</label>
+              <textarea id="ta-tickers" rows="3" placeholder="e.g., NVDA TSLA AAPL BTC-USD ETH-USD"></textarea>
+            </div>
+            <div class="field-group">
+              <label>Filters</label>
+              <div class="row" style="gap:8px; flex-wrap:wrap;">
+                <label><input type="checkbox" id="ta-use-file" /> Include data/trading_agent_tickers.txt</label>
+                <label><input type="checkbox" id="ta-include-crypto" /> Include crypto list</label>
+              </div>
+              <div class="row" style="gap:8px; flex-wrap:wrap; margin-top:6px;">
+                <label>Min ADR % <input type="number" id="ta-min-adr" value="5" step="0.5" min="0" style="width:90px;"></label>
+                <label>Min Avg Vol <input type="number" id="ta-min-vol" value="5000000" step="100000" min="0" style="width:110px;"></label>
+                <label>Max Results <input type="number" id="ta-max" value="10" step="1" min="1" style="width:80px;"></label>
+              </div>
+            </div>
+          </div>
+          <div class="row" style="gap:8px; flex-wrap:wrap; margin-top:8px;">
+            <button id="ta-run">Run Trading Agent</button>
+            <div class="meta" id="ta-status"></div>
+          </div>
+        </div>
+        <div id="ta-output" class="table-wrap">Click "Run Trading Agent" to generate plans.</div>
+      </section>
+    </main>
+
+    <script>
+      (function(){
+        const qs = (s, r=document) => r.querySelector(s);
+        const apiBase = (() => {
+          try { const saved = localStorage.getItem('api_base'); if (saved) return saved.replace(/\/$/, ''); } catch {}
+          return '';
+        })();
+        const apiUrl = (url) => apiBase ? `${apiBase}${url}` : url;
+        const progress = {
+          start(){ const b = qs('#global-progress .bar'); if (b) { b.style.width='10%'; b.parentElement.style.display='block'; }},
+          tick(p){ const b = qs('#global-progress .bar'); if (b) b.style.width=p+'%'; },
+          done(){ const b = qs('#global-progress .bar'); if (b) { b.style.width='100%'; setTimeout(()=>{ b.parentElement.style.display='none'; b.style.width='0%'; }, 250);} }
+        };
+        const safeFetch = async (url, opts={}) => {
+          try {
+            progress.start();
+            const res = await fetch(apiUrl(url), { cache:'no-store', ...opts });
+            progress.tick(70);
+            const ct = res.headers.get('content-type') || '';
+            const body = ct.includes('application/json') ? await res.json() : await res.text();
+            progress.done();
+            if (!res.ok) throw new Error((body && body.error) || res.statusText || 'Request failed');
+            return body;
+          } catch (e) {
+            progress.done();
+            return { error: e.message || String(e) };
+          }
+        };
+        const pretty = (obj) => `<pre>${typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2)}</pre>`;
+        const renderPlans = (plans, top, filters) => {
+          if (!plans || !plans.length) return '<div class="meta">No trade plans available.</div>';
+          const rows = plans.map(p => `
+            <div class="card">
+              <div><strong>${p.ticker}</strong> — ${p.name || ''}</div>
+              <div class="grid two" style="gap:8px;">
+                <div><strong>Entry:</strong> ${p.entry}</div>
+                <div><strong>Exit:</strong> ${p.exit}</div>
+                <div><strong>Stop:</strong> ${p.stop}</div>
+                <div><strong>R:R:</strong> ${p.rr}</div>
+                <div><strong>ADR:</strong> ${p.adr ? p.adr.toFixed(2) : '--'} | ${p.adr_pct ? p.adr_pct.toFixed(2)+'%' : '--'}</div>
+                <div><strong>Gap/Vol:</strong> ${typeof p.gap_pct === 'number' ? p.gap_pct.toFixed(2)+'%' : '--'} | ${typeof p.vol_rel === 'number' ? p.vol_rel.toFixed(2)+'x' : '--'}</div>
+                <div><strong>Indicators:</strong> ${p.indicators}</div>
+                <div><strong>Sentiment:</strong> ${p.sentiment}</div>
+                <div><strong>Liquidity/Vol:</strong> ${p.liquidity}</div>
+                <div><strong>Rationale:</strong> ${p.rationale}</div>
+                <div><strong>Short Setup:</strong> ${p.short}</div>
+              </div>
+            </div>
+          `).join('');
+          const topBlock = (top && top.length) ? `<div class="card"><h3>Top Opportunities</h3><ul class="list">${top.map(t=>`<li>${t}</li>`).join('')}</ul></div>` : '';
+          const filt = filters ? `<div class="meta">Filters: ADR ≥ ${filters.min_adr_pct}% · AvgVol ≥ ${Number(filters.min_avg_vol).toLocaleString()} · Crypto ${filters.include_crypto ? 'on' : 'off'} · File ${filters.include_file ? 'on' : 'off'} · Max ${filters.max_results}</div>` : '';
+          return `${filt}${topBlock}${rows}`;
+        };
+        const runAgent = async () => {
+          const out = qs('#ta-output');
+          const status = qs('#ta-status');
+          if (out) out.innerHTML = '<div class="meta">Running trading agent…</div>';
+          if (status) status.textContent = '';
+          const rawTickers = (qs('#ta-tickers')?.value || '').split(/[,\s]+/).map(t=>t.trim()).filter(Boolean);
+          const body = {
+            tickers: rawTickers,
+            include_file: !!qs('#ta-use-file')?.checked,
+            include_crypto: !!qs('#ta-include-crypto')?.checked,
+            min_adr_pct: parseFloat(qs('#ta-min-adr')?.value || '0'),
+            min_avg_vol: parseFloat(qs('#ta-min-vol')?.value || '0'),
+            max_results: parseInt(qs('#ta-max')?.value || '0', 10),
+          };
+          const res = await safeFetch('/api/trading-agent/run', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+          if (!res || res.error) {
+            if (out) out.innerHTML = `<div class="meta error">${(res && res.error) || 'Unable to load trading agent output.'}</div>`;
+            if (status) status.textContent = '';
+            return;
+          }
+          if (status) status.textContent = res.top_picks && res.top_picks.length ? `Top: ${res.top_picks.join(' · ')}` : '';
+          if (out) out.innerHTML = renderPlans(res.plans || [], res.top_picks || [], res.filters);
+        };
+        const btn = qs('#ta-run');
+        if (btn) btn.addEventListener('click', runAgent);
+      })();
+    </script>
+  </body>
+</html>

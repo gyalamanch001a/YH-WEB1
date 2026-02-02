@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YGH • Docs</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="light" data-page-mode="static" data-active-tab="docs">
+    <div id="global-progress" class="progress top-progress" style="display:none;"><div class="bar"></div></div>
+    <script>
+      (function(){
+        const m = localStorage.getItem('theme_mode') || 'light';
+        document.documentElement.dataset.theme = m;
+        document.body.className = m;
+      })();
+    </script>
+    <header class="topbar">
+      <div class="brand">YGH</div>
+      <nav class="menu">
+        <a class="menu-item" data-tab="main" href="/">Main</a>
+        <a class="menu-item" data-tab="fin" href="/static/fin.html">FIN-C</a>
+        <a class="menu-item" data-tab="news" href="/static/news.html">News Search</a>
+        <a class="menu-item" data-tab="learning" href="/static/learning.html">Learning</a>
+        <a class="menu-item active" data-tab="docs" href="/static/docs.html">Docs</a>
+        <a class="menu-item" data-tab="about" href="/static/about.html">About</a>
+        <span style="flex:1"></span>
+        <button id="theme-toggle" class="menu-item" data-tab="_none" title="Toggle dark mode">🌓</button>
+        <a class="menu-item" data-tab="agents" href="/static/agents.html">Agents</a>
+        <a class="menu-item" data-tab="agent-run" href="/static/agent-run.html">Agent Run</a>
+        <a class="menu-item" data-tab="stats" href="/static/stats.html">Stats</a>
+        <a class="menu-item" data-tab="stock" href="/static/stock.html">Stock</a>
+        <a class="menu-item" data-tab="tickers" href="/static/tickers.html">Tickers</a>
+        <a class="menu-item" data-tab="api" href="/static/api.html">API</a>
+        <a class="menu-item" data-tab="trading-agent" href="/static/trading-agent.html">Trading Agent</a>
+        <a class="menu-item" data-tab="self-learning" href="/static/trading-agent-self-learning.html">Self-Learning</a>
+      </nav>
+      <div class="health">
+        <span id="llm-badge" class="badge" title="LLM provider and model">LLM: …</span>
+        <span id="stock-mode-pill" class="badge subtle" title="Current stock data mode">Stock mode: …</span>
+        <span id="health">Checking…</span>
+        <div class="llm-switch">
+          <label for="llm-provider" class="sr-only">Provider</label>
+          <select id="llm-provider" title="LLM provider">
+            <option value="mock">Mock</option>
+            <option value="openai">OpenAI</option>
+          </select>
+          <input id="llm-model" placeholder="gpt-4o-mini" title="Model (OpenAI)" />
+          <button id="llm-apply" title="Apply LLM settings">Apply</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="tab-docs" class="tab active">
+        <h2>Docs</h2>
+        <div class="card">
+          <p>Endpoints:</p>
+          <ul>
+            <li>GET /api/health – health status (in_memory, llm_provider, llm_model)</li>
+            <li>POST /api/search – AI search with optional source summaries</li>
+            <li>POST /api/admin/llm – switch LLM provider/model at runtime</li>
+            <li>GET/POST /api/admin/weights – get/update ranking weights (learning-to-rank)</li>
+            <li>POST /api/scan-to-setups – stock setups with plan levels</li>
+            <li>POST /api/levels – raw technical levels for a ticker</li>
+            <li>POST /api/discover-stocks – discover tickers from news; falls back to Nasdaq Market Activity when BING_API_KEY is not set</li>
+            <li>GET /api/market/nasdaq/activity – fetch latest market activity (most active, gainers, losers, retail top 5, trending)</li>
+            <li>GET /api/market/nasdaq/latest – cached latest market activity (auto-refreshed every 5 min)</li>
+            <li>POST /api/agents/{agent_id}/learn/nasdaq-activity – add a summary of market activity as knowledge to an agent</li>
+            <li>Self-learning supervisor: POST /api/learning/ingest (queue web/PDF/transcript), GET /api/learning/status, POST /api/learning/shutdown or /resume, POST /api/learning/snapshot, GET /api/learning/snapshots, POST /api/learning/revert, GET /api/learning/knowledge</li>
+          </ul>
+          <p>Env toggles:</p>
+          <ul>
+            <li>STOCK_SYNTHETIC=0|1 – use deterministic synthetic stock data (dev/test). Default 0</li>
+            <li>SCANNER_FORCE_MOCK=0|1 – force mock scanning (dev/test). Default 0</li>
+            <li>DEV_NO_CACHE=0|1 – disable HTTP caching for static assets (dev). Default 0</li>
+            <li>NASDAQ_SCRAPE_DISABLE=0|1 – when 1, use a deterministic sample for market activity and trending (offline/dev). Default 0</li>
+            <li>NASDAQ_REFRESH_SECS=N – background refresh interval for Nasdaq activity cache (seconds). Default 300</li>
+            <li>BING_API_KEY=… – enable Bing News for /api/discover-stocks; otherwise falls back to Nasdaq tickers</li>
+            <li>PYTHONUNBUFFERED=1 – recommended for live logs</li>
+            <li>OFFLINE_QUOTES=0|1 – 0 uses live quotes (yfinance), 1 uses offline deterministic quotes</li>
+          </ul>
+          <p>Request examples:</p>
+          <pre>{
+  "query": "AI chips momentum",
+  "summarize_sources": true,
+  "llm_provider": "openai|mock",
+  "model": "gpt-4o-mini"
+}  # POST /api/search</pre>
+          <pre>{
+  "query": "semiconductor rally",
+  "top_n": 3,
+  "use_intraday": false
+}  # POST /api/discover-stocks</pre>
+        </div>
+
+        <div class="card">
+          <h3>Self-Learning Trading Agent (How-To)</h3>
+          <ol>
+            <li>Start server with venv: <code>wsl -d Ubuntu -- bash -lc "cd /mnt/c/Users/Admin/OneDrive/Documents/Pur-New && source purnew_env/bin/activate && export OFFLINE_QUOTES=0 && python -m uvicorn server:app --host 127.0.0.1 --port 8000 --log-level info"</code></li>
+            <li>Open the UI: <code>/static/trading-agent-self-learning.html</code> (Self-Learning tab in nav).</li>
+            <li>To auto-train: click <strong>Train Agent</strong> (queues curated seeds: trading basics, indicators, options, futures, crypto risk, algo articles, market activity).</li>
+            <li>To ingest a specific source: paste URL, pick type (Web/PDF/Transcript), add notes, click <strong>Ingest</strong>.</li>
+            <li>Monitor: Status badge shows waiting/running/stopped; queue length, last task/error shown in Status card; Recent Knowledge lists stored entries.</li>
+            <li>Control: <strong>Pause/Shutdown</strong> halts the worker; <strong>Resume</strong> restarts it.</li>
+            <li>Timeline safety: <strong>Create Snapshot</strong> saves current knowledge; <strong>Revert</strong> loads a prior snapshot from the dropdown.</li>
+          </ol>
+          <p>Behind the scenes: supervisor enqueues tasks; workers fetch web/PDF/transcript text, store summary+text into <code>data/agent_knowledge.json</code>, and log events to <code>data/agent_learning_log.jsonl</code>; snapshots live under <code>data/agent_knowledge_snapshots/</code>.</p>
+        </div>
+
+        <div class="card">
+          <h3>Weights (learning-to-rank)</h3>
+          <p>Tune scoring weights used by FIN-C. Save applies immediately to the backend.</p>
+          <div id="weights-editor" class="table-wrap">Loading…</div>
+          <div class="row actions" style="margin-top:8px;">
+            <button id="weights-refresh">Refresh</button>
+            <button id="weights-save">Save</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  <script src="/static/app.js?v=dev"></script>
+  </body>
+</html>

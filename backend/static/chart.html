@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YGH • Chart</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="light" data-page-mode="static" data-active-tab="chart">
+    <div id="global-progress" class="progress top-progress" style="display:none;"><div class="bar"></div></div>
+    <script>
+      (function(){
+        const m = localStorage.getItem('theme_mode') || 'light';
+        document.documentElement.dataset.theme = m;
+        document.body.className = m;
+      })();
+    </script>
+    <header class="topbar">
+      <div class="brand">YGH</div>
+      <nav class="menu">
+        <a class="menu-item" data-tab="main" href="/">Main</a>
+        <a class="menu-item" data-tab="fin" href="/static/fin.html">FIN-C</a>
+        <a class="menu-item" data-tab="news" href="/static/news.html">News Search</a>
+        <a class="menu-item" data-tab="learning" href="/static/learning.html">Learning</a>
+        <a class="menu-item" data-tab="docs" href="/static/docs.html">Docs</a>
+        <a class="menu-item" data-tab="about" href="/static/about.html">About</a>
+        <span style="flex:1"></span>
+        <button id="theme-toggle" class="menu-item" data-tab="_none" title="Toggle dark mode">🌓</button>
+        <a class="menu-item" data-tab="agents" href="/static/agents.html">Agents</a>
+        <a class="menu-item" data-tab="agent-run" href="/static/agent-run.html">Agent Run</a>
+        <a class="menu-item" data-tab="stats" href="/static/stats.html">Stats</a>
+        <a class="menu-item" data-tab="stock" href="/static/stock.html">Stock</a>
+        <a class="menu-item active" data-tab="chart" href="/static/chart.html">Chart</a>
+        <a class="menu-item" data-tab="api" href="/static/api.html">API</a>
+      </nav>
+      <div class="health">
+        <span id="llm-badge" class="badge" title="LLM provider and model">LLM: …</span>
+        <span id="stock-mode-pill" class="badge subtle" title="Current stock data mode">Stock mode: …</span>
+        <span id="health">Checking…</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="tab-chart" class="tab active">
+        <h2>Chart</h2>
+        <div class="card form-grid">
+          <label>
+            Symbol
+            <input id="chart-symbol" placeholder="AAPL" />
+          </label>
+          <label>
+            Indicator
+            <select id="ind-select">
+              <option value="none">None</option>
+              <option value="ma">MA (Simple)</option>
+              <option value="sma">SMA</option>
+              <option value="ema">EMA</option>
+              <option value="macross">MA Cross</option>
+              <option value="rsi">RSI</option>
+              <option value="vwap">VWAP</option>
+            </select>
+          </label>
+          <label id="ind-len-wrap">
+            Length
+            <input id="ind-len" type="number" min="2" max="300" value="20" />
+          </label>
+          <label id="ind-short-wrap" style="display:none;">
+            Short
+            <input id="ind-short" type="number" min="2" max="300" value="9" />
+          </label>
+          <label id="ind-long-wrap" style="display:none;">
+            Long
+            <input id="ind-long" type="number" min="2" max="300" value="21" />
+          </label>
+          <label id="rsi-buy-wrap">
+            RSI Buy>
+            <input id="strat-rsi-buy" type="number" min="1" max="99" value="50" />
+          </label>
+          <label id="rsi-sell-wrap">
+            RSI Sell<
+            <input id="strat-rsi-sell" type="number" min="1" max="99" value="45" />
+          </label>
+          <label id="ema-trend-wrap">
+            EMA Trend Len
+            <input id="strat-ema-len" type="number" min="2" max="300" value="15" />
+          </label>
+          <label id="fee-wrap">
+            Fee %
+            <input id="strat-fee-pct" type="number" min="0" max="5" step="0.01" value="0.10" />
+          </label>
+          <label id="slip-wrap">
+            Slippage %
+            <input id="strat-slip-pct" type="number" min="0" max="5" step="0.01" value="0.05" />
+          </label>
+          <label id="min-hold-wrap">
+            Min Hold Bars
+            <input id="strat-min-hold" type="number" min="0" max="1000" value="0" />
+          </label>
+          <label id="cooldown-wrap">
+            Cooldown Bars
+            <input id="strat-cooldown" type="number" min="0" max="1000" value="0" />
+          </label>
+          <label id="show-labels-wrap">
+            Show Marker Labels
+            <input id="strat-show-labels" type="checkbox" checked />
+          </label>
+          <label id="label-step-wrap">
+            Label Every N
+            <input id="strat-label-step" type="number" min="1" max="50" value="1" />
+          </label>
+          <div class="row actions">
+            <button id="chart-load-btn" type="button">Load</button>
+            <button id="ind-apply-btn" type="button">Apply Indicator</button>
+            <span style="flex:1"></span>
+            <button id="strat-test-btn" type="button">Test Strategy</button>
+            <button id="strat-clear-runs-btn" type="button" class="secondary">Clear Runs</button>
+            <button id="pine-gen-btn" type="button" class="secondary">Generate Pine Script</button>
+            <button id="pine-gen-strat-btn" type="button" class="secondary">Generate Strategy Pine</button>
+            <button id="pine-copy-btn" type="button" class="secondary">Copy</button>
+          </div>
+        </div>
+        <div class="card">
+          <div id="chart-meta" class="meta" style="margin-bottom:6px;">—</div>
+          <div id="chart-canvas" style="height:420px;"></div>
+        </div>
+        <div class="card">
+          <h3>Strategy Results</h3>
+          <div id="strat-summary" class="meta">No run yet.</div>
+          <div id="strat-out"></div>
+          <div id="equity-canvas" style="height:220px; margin-top:12px;"></div>
+        </div>
+        <div class="card">
+          <h3>Pine Script</h3>
+          <textarea id="pine-code" rows="10" style="width:100%;font-family:monospace;"></textarea>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js?v=dev"></script>
+  </body>
+  </html>

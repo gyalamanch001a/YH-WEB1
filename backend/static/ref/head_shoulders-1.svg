@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g stroke="#374151" fill="none">
+    <polyline points="20,120 60,80 100,120 160,60 220,120 260,90 300,120" stroke="#ef4444" stroke-width="3"/>
+    <line x1="20" y1="120" x2="300" y2="120" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <text x="24" y="134" font-size="10" fill="#111827">Neckline</text>
+    <text x="52" y="74" font-size="10" fill="#991b1b">LS</text>
+    <text x="154" y="54" font-size="10" fill="#991b1b">Head</text>
+    <text x="252" y="84" font-size="10" fill="#991b1b">RS</text>
+  </g>
+</svg>

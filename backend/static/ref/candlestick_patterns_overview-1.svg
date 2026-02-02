@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <style>
+    .title{font:700 20px sans-serif; fill:#111827}
+    .h{font:600 16px sans-serif; fill:#111827}
+    .t{font:12px sans-serif; fill:#374151}
+    .label{font:11px sans-serif; fill:#374151}
+  </style>
+  <!-- Header -->
+  <text x="30" y="36" class="title">Candlestick Patterns – Overview</text>
+
+  <!-- Anatomy: Bullish -->
+  <text x="60" y="78" class="h">Bullish Candlestick</text>
+  <line x1="110" y1="100" x2="110" y2="220" stroke="#9ca3af"/>
+  <rect x="90" y="130" width="40" height="60" fill="#10b981" stroke="#065f46"/>
+  <text x="140" y="110" class="label">High</text>
+  <text x="140" y="140" class="label">Open</text>
+  <text x="140" y="185" class="label">Close</text>
+  <text x="140" y="220" class="label">Low</text>
+
+  <!-- Anatomy: Bearish -->
+  <text x="320" y="78" class="h">Bearish Candlestick</text>
+  <line x1="370" y1="100" x2="370" y2="220" stroke="#9ca3af"/>
+  <rect x="350" y="140" width="40" height="60" fill="#ef4444" stroke="#991b1b"/>
+  <text x="400" y="110" class="label">High</text>
+  <text x="400" y="150" class="label">Close</text>
+  <text x="400" y="185" class="label">Open</text>
+  <text x="400" y="220" class="label">Low</text>
+
+  <!-- Categories headings -->
+  <text x="30" y="280" class="h">Bullish Patterns</text>
+  <text x="350" y="280" class="h">Neutral Patterns</text>
+  <text x="670" y="280" class="h">Bearish Patterns</text>
+
+  <!-- Lists: Bullish -->
+  <text x="30" y="304" class="t">• Bullish Engulfing</text>
+  <text x="30" y="324" class="t">• Morning Star</text>
+  <text x="30" y="344" class="t">• Hammer / Inverted Hammer</text>
+  <text x="30" y="364" class="t">• Piercing Line</text>
+  <text x="30" y="384" class="t">• Three White Soldiers</text>
+  <text x="30" y="404" class="t">• Three Inside Up / Outside Up</text>
+
+  <!-- Lists: Neutral -->
+  <text x="350" y="304" class="t">• Doji (dragonfly / gravestone)</text>
+  <text x="350" y="324" class="t">• Spinning Top</text>
+  <text x="350" y="344" class="t">• Marubozu (context‑dependent)</text>
+  <text x="350" y="364" class="t">• Star (indecision)</text>
+
+  <!-- Lists: Bearish -->
+  <text x="670" y="304" class="t">• Bearish Engulfing</text>
+  <text x="670" y="324" class="t">• Evening Star</text>
+  <text x="670" y="344" class="t">• Shooting Star / Hanging Man</text>
+  <text x="670" y="364" class="t">• Dark Cloud Cover</text>
+  <text x="670" y="384" class="t">• Three Black Crows</text>
+  <text x="670" y="404" class="t">• Tweezer Top / Three Line Strike</text>
+
+  <!-- Notes -->
+  <text x="30" y="460" class="h">How to use</text>
+  <text x="30" y="482" class="t">1) Read the candle: body = open→close; wicks = extremes. 2) Consider trend and levels. 3) Confirm with volume/indicators. 4) Define risk (stop) and target.</text>
+</svg>

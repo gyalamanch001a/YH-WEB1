@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g stroke="#111827" fill="none">
+    <polyline points="20,150 60,120 100,135 140,105 180,120 220,90 260,105 300,75 340,90" stroke="#10b981" stroke-width="3"/>
+    <text x="55" y="115" font-size="10" fill="#065f46">Higher High</text>
+    <text x="95" y="148" font-size="10" fill="#065f46">Higher Low</text>
+    <text x="215" y="85" font-size="10" fill="#065f46">Higher High</text>
+    <text x="255" y="118" font-size="10" fill="#065f46">Higher Low</text>
+  </g>
+</svg>

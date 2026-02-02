@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YGH • Stock Predictions</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="light" data-page-mode="static" data-active-tab="stock">
+    <div id="global-progress" class="progress top-progress" style="display:none;"><div class="bar"></div></div>
+    <script>
+      (function(){
+        const m = localStorage.getItem('theme_mode') || 'light';
+        document.documentElement.dataset.theme = m;
+        document.body.className = m;
+      })();
+    </script>
+    <header class="topbar">
+      <div class="brand">YGH</div>
+      <nav class="menu">
+        <a class="menu-item" data-tab="main" href="/">Main</a>
+        <a class="menu-item" data-tab="fin" href="/static/fin.html">FIN-C</a>
+        <a class="menu-item" data-tab="news" href="/static/news.html">News Search</a>
+        <a class="menu-item" data-tab="learning" href="/static/learning.html">Learning</a>
+        <a class="menu-item" data-tab="docs" href="/static/docs.html">Docs</a>
+        <a class="menu-item" data-tab="about" href="/static/about.html">About</a>
+        <span style="flex:1"></span>
+        <button id="theme-toggle" class="menu-item" data-tab="_none" title="Toggle dark mode">🌓</button>
+        <a class="menu-item" data-tab="agents" href="/static/agents.html">Agents</a>
+        <a class="menu-item" data-tab="agent-run" href="/static/agent-run.html">Agent Run</a>
+        <a class="menu-item" data-tab="stats" href="/static/stats.html">Stats</a>
+        <a class="menu-item active" data-tab="stock" href="/static/stock.html">Stock</a>
+        <a class="menu-item" data-tab="api" href="/static/api.html">API</a>
+      </nav>
+      <div class="health">
+        <span id="llm-badge" class="badge" title="LLM provider and model">LLM: …</span>
+        <span id="stock-mode-pill" class="badge subtle" title="Current stock data mode">Stock mode: …</span>
+        <span id="health">Checking…</span>
+        <div class="llm-switch">
+          <label for="llm-provider" class="sr-only">Provider</label>
+          <select id="llm-provider" title="LLM provider">
+            <option value="mock">Mock</option>
+            <option value="openai">OpenAI</option>
+          </select>
+          <input id="llm-model" placeholder="gpt-4o-mini" title="Model (OpenAI)" />
+          <button id="llm-apply" title="Apply LLM settings">Apply</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="tab-stock" class="tab active">
+        <h2>Stock Predictions</h2>
+        <div id="stock-mode-banner" class="notice-banner" style="display:none"></div>
+        <div class="card form-grid">
+          <label>
+            Add Ticker
+            <input id="stock-add-symbol" placeholder="AAPL" />
+          </label>
+          <div class="row actions">
+            <button id="stock-add-btn" type="button">Add</button>
+            <button id="stock-train-btn" type="button">Train All</button>
+            <button id="stock-refresh-btn" type="button">Refresh</button>
+            <button id="stock-export-btn" type="button">Export CSV</button>
+            <button id="stock-backtest-btn" type="button">Backtest</button>
+            <button id="stock-alerts-btn" type="button">Alerts</button>
+          </div>
+          <div id="stock-train-status" class="meta"></div>
+          <div id="stock-backtest-out" class="meta"></div>
+        </div>
+        <div class="card table-wrap">
+          <div id="training-progress" style="display:none;margin:0 0 10px 0;max-width:420px;">
+            <div style="position:relative;height:10px;background:#1e2937;border-radius:4px;overflow:hidden;">
+              <div id="training-progress-fill" style="height:100%;width:0;background:#10b981;transition:width .4s;"></div>
+            </div>
+            <div id="training-progress-text" class="meta" style="margin-top:2px;font-size:11px;text-align:right;">0%</div>
+          </div>
+          <table class="table" id="stock-table">
+            <thead>
+              <tr><th>Ticker</th><th>Prev Close</th><th>Last Close</th><th>Pred High</th><th>Pred Low</th><th>Entry</th><th>Exit</th><th>Stop</th><th>Actions</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Chart</h3>
+          <div id="stock-chart" style="height:320px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="align-items:center; gap:8px;">
+            <h3 style="margin:0">Latest Market Activity (Nasdaq)</h3>
+            <span id="news-activity-meta" class="meta"></span>
+            <span style="flex:1"></span>
+            <button id="news-activity-refresh" class="secondary">Refresh</button>
+          </div>
+          <div class="grid cols-2" style="margin-top:8px;">
+            <div>
+              <h4>Most Active</h4>
+              <ul id="news-market-most" class="list"></ul>
+            </div>
+            <div>
+              <h4>Top Gainers</h4>
+              <ul id="news-market-gainers" class="list"></ul>
+            </div>
+            <div>
+              <h4>Top Losers</h4>
+              <ul id="news-market-losers" class="list"></ul>
+            </div>
+            <div>
+              <h4>Retail Top 5</h4>
+              <ul id="news-market-retail" class="list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  <script src="/static/app.js?v=dev"></script>
+  </body>
+</html>

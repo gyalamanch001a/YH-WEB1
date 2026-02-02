@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g stroke="#111827" fill="none">
+    <text x="10" y="18" font-size="12" fill="#374151">EMA Crossover</text>
+    <polyline points="20,150 80,135 140,130 200,120 260,100 320,80" stroke="#ef4444"/>
+    <polyline points="20,150 80,140 140,135 200,125 260,110 320,95" stroke="#10b981"/>
+    <circle cx="200" cy="125" r="4" fill="#10b981"/>
+    <text x="210" y="120" font-size="10" fill="#065f46">Bullish cross</text>
+  </g>
+</svg>

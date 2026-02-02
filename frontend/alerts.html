@@ -1,0 +1,18 @@
+<div class="alerts-panel">
+  <h3>Price / Change Alerts</h3>
+  <form id="alertForm">
+    <input name="symbol" placeholder="Symbol" size="6" required />
+    <select name="type">
+      <option value="price_cross">price_cross</option>
+      <option value="pct_change">pct_change</option>
+      <option value="atr_move">atr_move</option>
+    </select>
+    <input name="params" placeholder='Params JSON e.g. {"price":150}' size="32" />
+    <button type="submit">Add Alert</button>
+  </form>
+  <div id="alertsList"></div>
+  <p style="font-size:11px;color:#666;margin-top:8px;">Examples:<br>
+  price_cross: {"price": 150}<br>
+  pct_change: {"ref_price": 120, "pct": 5}<br>
+  atr_move: {"ref_price": 120, "atr_multiple": 2}</p>
+</div>

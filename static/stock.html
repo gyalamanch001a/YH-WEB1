@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YGH • Stock</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="light" data-page-mode="static" data-active-tab="stock">
+    <div id="global-progress" class="progress top-progress" style="display:none;"><div class="bar"></div></div>
+    <script>
+      (function(){
+        const m = localStorage.getItem('theme_mode') || 'light';
+        document.documentElement.dataset.theme = m;
+        document.body.className = m;
+      })();
+    </script>
+    <header class="topbar">
+      <div class="brand">YGH</div>
+      <nav class="menu">
+        <a class="menu-item" data-tab="main" href="/">Main</a>
+        <a class="menu-item" data-tab="fin" href="/static/fin.html">FIN-C</a>
+        <a class="menu-item" data-tab="news" href="/static/news.html">News Search</a>
+        <a class="menu-item" data-tab="learning" href="/static/learning.html">Learning</a>
+        <a class="menu-item" data-tab="docs" href="/static/docs.html">Docs</a>
+        <a class="menu-item" data-tab="about" href="/static/about.html">About</a>
+        <span style="flex:1"></span>
+        <button id="theme-toggle" class="menu-item" data-tab="_none" title="Toggle dark mode">🌓</button>
+        <a class="menu-item" data-tab="agents" href="/static/agents.html">Agents</a>
+        <a class="menu-item" data-tab="agent-run" href="/static/agent-run.html">Agent Run</a>
+        <a class="menu-item" data-tab="stats" href="/static/stats.html">Stats</a>
+        <a class="menu-item active" data-tab="stock" href="/static/stock.html">Stock</a>
+        <a class="menu-item" data-tab="tickers" href="/static/tickers.html">Tickers</a>
+        <a class="menu-item" data-tab="api" href="/static/api.html">API</a>
+         <a class="menu-item" data-tab="trading-agent" href="/static/trading-agent.html">Trading Agent</a>
+        <a class="menu-item" data-tab="self-learning" href="/static/trading-agent-self-learning.html">Self-Learning</a>
+      </nav>
+      <div class="health">
+        <span id="llm-badge" class="badge" title="LLM provider and model">LLM: …</span>
+        <span id="stock-mode-pill" class="badge subtle" title="Current stock data mode">Stock mode: …</span>
+        <span id="health">Checking…</span>
+        <div class="llm-switch">
+          <label for="llm-provider" class="sr-only">Provider</label>
+          <select id="llm-provider" title="LLM provider">
+            <option value="mock">Mock</option>
+            <option value="openai">OpenAI</option>
+          </select>
+          <input id="llm-model" placeholder="gpt-4o-mini" title="Model (OpenAI)" />
+          <button id="llm-apply" title="Apply LLM settings">Apply</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="tab-stock" class="tab active">
+        <h2>Stock</h2>
+        <div class="card">
+          <div class="row">
+            <input id="stock-ticker" placeholder="Ticker (e.g., NVDA)" />
+            <button id="stock-latest">Latest</button>
+            <button id="stock-synthetic">Synthetic</button>
+          </div>
+          <div id="stock-result" class="table-wrap">Loading…</div>
+        </div>
+      </section>
+    </main>
+
+  <script src="/static/app.js?v=dev"></script>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Stocks Dashboard</title>
+  <link rel="stylesheet" href="/static/alerts.css" />
+  <style>
+    body { font-family: system-ui, sans-serif; margin:0; padding:0; }
+    header { background:#222; color:#fff; padding:10px 16px; }
+    nav { display:flex; gap:10px; background:#333; padding:6px 10px; }
+    nav button { background:#444; color:#ddd; border:0; padding:6px 10px; cursor:pointer; }
+    nav button.active { background:#0074d9; color:#fff; }
+    section.tab { display:none; padding:16px; }
+    section.tab.active { display:block; }
+    #stocksTable { border-collapse: collapse; width:100%; font-size:13px; }
+    #stocksTable th, #stocksTable td { border:1px solid #ccc; padding:4px 6px; text-align:left; }
+    .sentiment-badge { display:inline-block; padding:2px 6px; border-radius:4px; font-size:12px; }
+    .sentiment-positive { background:#d1f5d1; color:#145214; }
+    .sentiment-neutral { background:#eee; color:#444; }
+    .sentiment-negative { background:#f9d2d2; color:#7d1010; }
+    .badge-synth { display:inline-block; background:#ffe9b3; color:#7a5200; padding:2px 6px; border-radius:4px; font-size:10px; font-weight:600; margin-left:4px; }
+    .legend { font-size:11px; color:#555; margin:6px 0 12px; }
+  </style>
+</head>
+<body>
+  <header><h1>Stocks Dashboard</h1></header>
+  <nav>
+    <button data-tab="stocks" class="active">Stocks</button>
+    <button data-tab="alerts">Alerts</button>
+  </nav>
+  <section id="tab-stocks" class="tab active">
+  <h2>Tracked Symbols <span id="syntheticGlobal" style="font-size:12px;color:#999;"></span></h2>
+  <div class="legend">Badges: <span class="badge-synth">Synthetic</span> simulated data (not live market).</div>
+    <form id="addSymbolForm" style="margin-bottom:10px;">
+      <input id="symbolInput" placeholder="Add symbol (e.g., AAPL)" />
+      <button type="submit">Add</button>
+      <button type="button" id="refreshBtn">Refresh</button>
+    </form>
+    <table id="stocksTable">
+      <thead><tr><th>Symbol</th><th>Price</th><th>RSI14</th><th>ATR14</th><th>Sentiment</th><th>Actions</th></tr></thead>
+      <tbody id="stocksBody"></tbody>
+    </table>
+  </section>
+  <section id="tab-alerts" class="tab">
+    <div id="alertsMount"></div>
+  </section>
+  <script src="/static/alerts.js"></script>
+  <script>
+    async function fetchStockList() {
+      const r = await fetch('/api/stock/list');
+      if (!r.ok) throw new Error('Failed to load stocks');
+      return await r.json();
+    }
+    async function addSymbol(sym) {
+      const r = await fetch('/api/stock/add', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ symbol: sym }) });
+      if (!r.ok) throw new Error('Failed adding symbol');
+      return await r.json();
+    }
+    async function removeSymbol(sym) {
+      const r = await fetch('/api/stock/remove', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ symbol: sym }) });
+      if (!r.ok) throw new Error('Failed removing symbol');
+    }
+    async function fetchSentiment(sym, cell) {
+      cell.textContent = '...';
+      try {
+        const r = await fetch('/api/stock/sentiment/' + sym);
+        if (!r.ok) throw new Error();
+        const data = await r.json();
+        let cls = 'sentiment-neutral';
+        if (data.label === 'positive') cls = 'sentiment-positive';
+        else if (data.label === 'negative') cls = 'sentiment-negative';
+        cell.innerHTML = `<span class="sentiment-badge ${cls}">${data.label}${data.score!==null?(' ('+data.score+')'):''}</span>`;
+      } catch (e) {
+        cell.innerHTML = '<span class="sentiment-badge sentiment-neutral">n/a</span>';
+      }
+    }
+    function renderStocks(list) {
+      const body = document.getElementById('stocksBody');
+      body.innerHTML='';
+      const isArrayFormat = Array.isArray(list.items); // our /api/stock/list schema
+      if (isArrayFormat) {
+        // New API shape: list.items contains rows with 'ticker', 'last_close', 'synthetic'
+        const globalSynth = (list.items || []).every(r => r.synthetic);
+        document.getElementById('syntheticGlobal').textContent = globalSynth ? '(synthetic mode)' : '';
+        (list.items || []).forEach(row => {
+          const tr = document.createElement('tr');
+          const badge = row.synthetic ? '<span class="badge-synth">Synthetic</span>' : '';
+          const badgeHtml = row.synthetic ? `<span class=\"badge-synth\" title=\"Synthetic simulated data\">Synthetic</span>` : '';
+          tr.innerHTML = `
+            <td>${row.ticker} ${badgeHtml}</td>
+            <td>${row.last_close ?? ''}</td>
+            <td>${row.rsi14 ?? ''}</td>
+            <td>${row.atr14 ?? ''}</td>
+            <td class=\"sent-cell\"></td>
+            <td><button class=\"rm\">✕</button> <button class=\"sent-btn\">Sentiment</button></td>`;
+          tr.querySelector('.rm').onclick = async () => { await removeSymbol(row.ticker); loadStocks(); };
+          const sentCell = tr.querySelector('.sent-cell');
+          tr.querySelector('.sent-btn').onclick = () => fetchSentiment(row.ticker, sentCell);
+          body.appendChild(tr);
+        });
+        return;
+      }
+      // Legacy format fallback (if any)
+      (list.tickers || []).forEach(t => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${t.symbol}</td>
+          <td>${t.last_price ?? ''}</td>
+          <td>${t.rsi14 ?? ''}</td>
+          <td>${t.atr14 ?? ''}</td>
+          <td class="sent-cell"></td>
+          <td><button class="rm">✕</button> <button class="sent-btn">Sentiment</button></td>`;
+        tr.querySelector('.rm').onclick = async () => { await removeSymbol(t.symbol); loadStocks(); };
+        const sentCell = tr.querySelector('.sent-cell');
+        tr.querySelector('.sent-btn').onclick = () => fetchSentiment(t.symbol, sentCell);
+        body.appendChild(tr);
+      });
+    }
+    async function loadStocks() {
+      try { const data = await fetchStockList(); renderStocks(data); } catch(e){ console.error(e);} }
+
+    document.getElementById('addSymbolForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const sym = document.getElementById('symbolInput').value.trim().toUpperCase();
+      if (!sym) return;
+      try { await addSymbol(sym); document.getElementById('symbolInput').value=''; loadStocks(); } catch(e){ alert('Add failed'); }
+    });
+    document.getElementById('refreshBtn').onclick = loadStocks;
+
+    // Tab navigation
+    document.querySelectorAll('nav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('section.tab').forEach(s=>s.classList.remove('active'));
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'alerts') {
+          mountAlerts();
+        }
+      });
+    });
+
+    function mountAlerts() {
+      const mount = document.getElementById('alertsMount');
+      if (!mount.innerHTML) {
+        fetch('/static/alerts.html').then(r=>r.text()).then(html => { mount.innerHTML = html; initAlertsUI(); });
+      } else {
+        initAlertsUI();
+      }
+    }
+
+    loadStocks();
+  </script>
+</body>
+</html>

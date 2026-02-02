@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Stock Board</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="stylesheet" href="/static/styles.css"/>
+<style>
+body,html{margin:0;padding:0;height:100%;background:#0f141b;color:#dce2e7;font-family:system-ui,Arial,sans-serif}
+#topbar{display:flex;gap:28px;align-items:center;padding:8px 18px;background:#15202b;border-bottom:1px solid #23313f;font-size:14px;font-weight:600}
+#topbar .item{cursor:pointer;user-select:none}
+#layout{display:flex;height:calc(100% - 46px)}
+#left{width:230px;display:flex;flex-direction:column;border-right:1px solid #1e2b36;background:#111b24}
+#search{margin:10px 10px 6px;padding:6px 8px;border:1px solid #2a3b4b;background:#162330;color:#cfd6dc;border-radius:4px;font-size:13px}
+#tickers{flex:1;overflow:auto;font-size:13px}
+#tickers div{padding:6px 10px;border-bottom:1px solid #1b2834;cursor:pointer}
+#tickers div:hover{background:#203140}
+#tickers div.active{background:#355577;color:#fff}
+#right{flex:1;display:flex;flex-direction:column;min-width:0}
+#contentSplit{flex:1;display:flex;flex-direction:column;min-height:0}
+#chartCol{flex:1;display:flex;flex-direction:column;min-width:0;background:#101820;position:relative}
+#chartWrap{flex:1;position:relative;min-height:0}
+#chartOverlay{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;gap:10px;padding:12px;pointer-events:none;z-index:3}
+#chartOverlay .overlay-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.overlay-card{background:rgba(16,24,32,.82);border:1px solid rgba(50,71,88,.55);border-radius:10px;padding:10px 12px;box-shadow:0 10px 28px rgba(0,0,0,.35);backdrop-filter:blur(8px);pointer-events:auto}
+.ohlc-card{display:flex;gap:12px;font-size:12px;align-items:center;white-space:nowrap}
+.metrics-card{display:flex;gap:18px;font-size:11px;flex-wrap:wrap}
+.metrics-card div{white-space:nowrap}
+#growthPanel{display:flex;gap:18px;font-size:12px;flex-wrap:wrap}
+#growthPanel .column{flex:1;min-width:140px}
+#growthPanel ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:120px;overflow:auto}
+#ohlc{font-weight:500}
+#controls{display:flex;flex-wrap:wrap;gap:8px;padding:6px 10px;background:#141e27;border-top:1px solid #1e2e30}
+select,button{background:#1d2b38;color:#d7dee3;border:1px solid #324758;border-radius:4px;padding:4px 6px;font-size:12px}
+#indicatorsPanel{padding:8px 10px;background:#101921;border-top:1px solid #1d2933;font-size:12px}
+.badge{display:inline-block;background:#29465c;padding:3px 7px;margin:2px;border-radius:12px;font-size:11px;cursor:pointer}
+.badge.active{background:#4b85b5}
+#notes{font-size:11px;opacity:.65;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <div class="item" data-menu="menu">Menu</div>
+  <div class="item" data-menu="edit">Edit</div>
+  <div class="item" data-menu="tools" id="toolsMenuBtn">Tools ▾</div>
+  <div class="item" data-menu="indicators" id="indicatorsMenuBtn">Indicators ▾</div>
+  <div class="item" data-menu="about">About</div>
+</div>
+<div id="stock-mode-banner-board" class="notice-banner" style="display:none;margin:8px 14px;"></div>
+<div id="layout">
+  <div id="left">
+    <input id="search" placeholder="Search ticker..." />
+    <div style="display:flex;gap:4px;padding:0 10px 6px 10px">
+      <input id="addSymbol" placeholder="Symbol" style="flex:1;padding:4px 6px;border:1px solid #2a3b4b;background:#162330;color:#cfd6dc;border-radius:4px;font-size:12px" />
+      <button id="addSymbolBtn" style="padding:4px 8px;font-size:12px">Add</button>
+      <button id="delSymbolBtn" style="padding:4px 8px;font-size:12px">Del</button>
+    </div>
+    <div style="padding:4px 10px 2px;font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.5px">All Tickers</div>
+    <div id="tickers"></div>
+    <div id="tickerSentinel" style="height:1px"></div>
+  <div style="padding:8px 10px 4px;font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.5px;border-top:1px solid #1b2834;margin-top:6px;display:flex;align-items:center;gap:6px">Watchlist <input id="watchlistFilter" placeholder="Filter" style="flex:1;min-width:0;padding:3px 6px;border:1px solid #2a3b4b;background:#162330;color:#cfd6dc;border-radius:4px;font-size:11px"/><button id="wlExportBtn" title="Export watchlist JSON" style="font-size:10px;padding:3px 6px">⤓</button><button id="wlLegacyMergeBtn" title="Merge legacy list" style="font-size:10px;padding:3px 6px">⇄</button></div>
+  <div id="watchlist" style="flex:0 0 auto;max-height:160px;overflow:auto;font-size:13px"></div>
+    <div style="padding:6px 10px 4px;font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.5px;border-top:1px solid #1b2834;margin-top:6px">Bulk Import</div>
+    <div style="padding:4px 10px 0">
+      <textarea id="bulkSymbols" placeholder="Paste symbols separated by comma, space or newline" style="width:100%;height:60px;resize:vertical;background:#162330;color:#cfd6dc;border:1px solid #2a3b4b;border-radius:4px;font-size:12px;padding:6px"></textarea>
+      <button id="bulkImportBtn" style="margin-top:6px;padding:6px 10px;font-size:12px;width:100%">Import Symbols</button>
+    </div>
+    <div style="padding:4px 10px 10px;font-size:10px;opacity:.55">(Click a ticker to load. Star or Add to watchlist. Drag to reorder; bulk import parses commas, spaces, new lines.)</div>
+  </div>
+  <div id="right">
+    <div id="contentSplit">
+      <div id="chartCol">
+        <div id="chartWrap">
+          <div id="chartOverlay">
+            <div class="overlay-row">
+              <div id="ohlc" class="overlay-card ohlc-card">Select a ticker.</div>
+              <div id="miniMetrics" class="overlay-card metrics-card">
+                <div>RSI: <span id="miniRSI">-</span></div>
+                <div>ATR: <span id="miniATR">-</span></div>
+                <div>ATR Stop (≈1.2x): <span id="miniATRStop">-</span></div>
+              </div>
+              <div id="perfPanel" class="overlay-card metrics-card">
+                <div>Training: <span id="perfTrain">-</span></div>
+                <div>Narr Cache: <span id="perfNarr">-</span></div>
+                <div>Hits: <span id="perfHits">-</span></div>
+                <div>Miss: <span id="perfMiss">-</span></div>
+              </div>
+            </div>
+            <div class="overlay-row">
+              <div id="growthPanel" class="overlay-card">
+                <div class="column">
+                  <strong>Bullish</strong>
+                  <ul id="bullishList"></ul>
+                </div>
+                <div class="column">
+                  <strong>Bearish</strong>
+                  <ul id="bearishList"></ul>
+                </div>
+                <div class="column">
+                  <strong>Top Movers</strong>
+                  <ul id="growthTop"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="macdWrap" style="height:130px;border-top:1px solid #1d2e3a"></div>
+        <div id="controls">
+      <label>Interval
+        <select id="intervalSel">
+          <option>1m</option><option>2m</option><option>3m</option><option>5m</option><option selected>15m</option><option>30m</option><option value="60m">1h</option><option>1d</option>
+        </select>
+      </label>
+      <label>Timeframe
+        <select id="timeframeSel">
+          <option value="day" selected>Day</option><option value="week">Week</option><option value="month">Month</option><option value="year">Year</option><option value="all">All</option>
+        </select>
+      </label>
+          <button id="refreshBtn">Refresh</button>
+          <button id="testRunBtn" title="Classify growth without full process">Test Run</button>
+          <button id="processAllBtn" title="Process all tickers & classify">Process All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+<script src="/static/stock_board.js"></script>
+<style>
+.dropdown{position:absolute;top:46px;left:0;background:#0f141b;border:1px solid #23313f;box-shadow:0 4px 14px rgba(0,0,0,.4);padding:10px 12px;z-index:100;min-width:280px;display:none;max-height:420px;overflow:auto;font-size:12px}
+.dropdown h4{margin:0 0 6px;font-size:13px;font-weight:600}
+.dropdown-close{position:absolute;top:6px;right:8px;background:#1d2b38;border:1px solid #324758;color:#d7dee3;border-radius:4px;font-size:11px;cursor:pointer;padding:2px 6px}
+#indicatorsDropdown .badge{margin:2px 4px 2px 0}
+#alertsDropdown input,#alertsDropdown select{background:#162330;color:#cfd6dc;border:1px solid #2a3b4b;border-radius:4px;font-size:11px;padding:4px 6px}
+#alertsDropdown button,#indicatorsDropdown button{background:#1d2b38;color:#d7dee3;border:1px solid #324758;border-radius:4px;font-size:11px;padding:4px 8px;cursor:pointer}
+</style>
+<div id="indicatorsDropdown" class="dropdown" style="left:260px">
+  <button class="dropdown-close" data-close="indicatorsDropdown">✕</button>
+  <h4>Indicators</h4>
+  <div id="indList">
+    <span class="badge" data-ind="sma20">SMA20</span>
+    <span class="badge" data-ind="ema20">EMA20</span>
+    <span class="badge" data-ind="rsi14">RSI14</span>
+    <span class="badge" data-ind="atr14">ATR14</span>
+    <span class="badge" data-ind="macd">MACD</span>
+    <span class="badge" data-ind="bbupper">BB20</span>
+  </div>
+  <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+    <input id="customName" placeholder="Custom name" style="width:110px" />
+    <input id="customExpr" placeholder="Expr e.g. SMA(CLOSE,50)" style="width:170px" />
+    <button id="addCustomBtn">Add</button>
+  </div>
+  <div id="notes" style="margin-top:6px;opacity:.6">Phase 1 scaffold – data & advanced features to follow.</div>
+</div>
+<div id="alertsDropdown" class="dropdown" style="left:180px">
+  <button class="dropdown-close" data-close="alertsDropdown">✕</button>
+  <h4>Alerts</h4>
+  <div style="margin-bottom:10px;padding:8px 10px;border:1px solid #243545;background:#111c27;border-radius:6px;display:flex;flex-direction:column;gap:4px">
+    <label style="display:flex;align-items:center;gap:8px;font-size:11px">
+      <input type="checkbox" id="allowFallbackToggle" checked style="accent-color:#4b85b5"/>
+      <span>Allow synthetic intraday fallback</span>
+    </label>
+    <div style="font-size:10px;opacity:.7">Turn off to require live intraday candles. Charts may go empty when data is rate limited.</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px">
+    <input id="alertSymbol" placeholder="Symbol" style="width:60px"/>
+    <select id="alertCond" style="width:110px">
+      <option value="price_above">Price Above</option>
+      <option value="price_below">Price Below</option>
+      <option value="rsi_over">RSI Over</option>
+      <option value="rsi_under">RSI Under</option>
+    </select>
+    <input id="alertValue" placeholder="Value" style="width:70px"/>
+    <input id="alertNote" placeholder="Note" style="width:100px"/>
+    <button id="addAlertBtn" style="flex:0 0 auto">Add</button>
+    <button id="reloadAlertsBtn" style="flex:0 0 auto">Reload</button>
+  </div>
+  <div id="alertsList" style="margin-top:8px;max-height:150px;overflow:auto;font-size:11px"></div>
+  <div id="alertsLog" style="margin-top:6px;font-size:11px;opacity:.75"></div>
+</div>
+</body>
+</html>

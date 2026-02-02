@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g stroke="#111827" fill="none">
+    <text x="10" y="18" font-size="12" fill="#374151">Anchored VWAP</text>
+    <polyline points="40,160 80,140 120,130 160,120 200,110 240,100 280,95 320,90" stroke="#6b7280"/>
+    <circle cx="120" cy="130" r="4" fill="#3b82f6"/>
+    <text x="128" y="128" font-size="10" fill="#1d4ed8">Anchor</text>
+    <polyline points="40,155 80,138 120,128 160,118 200,109 240,101 280,96 320,92" stroke="#3b82f6" stroke-dasharray="5 3"/>
+  </g>
+</svg>

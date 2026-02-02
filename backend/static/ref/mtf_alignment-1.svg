@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g stroke="#111827" fill="none">
+    <!-- Higher timeframe trend -->
+    <text x="20" y="22" font-size="12" fill="#374151">Daily: Uptrend</text>
+    <polyline points="20,60 80,40 140,30 200,20 260,18 320,16" stroke="#10b981" stroke-width="3"/>
+    <!-- Lower timeframe setup -->
+    <text x="20" y="112" font-size="12" fill="#374151">15m: Pullback & breakout</text>
+    <polyline points="20,160 60,140 100,150 140,130 180,120 220,100 260,110 300,90 340,100" stroke="#10b981" stroke-width="3"/>
+    <line x1="120" y1="150" x2="120" y2="110" stroke="#9ca3af" stroke-dasharray="4 3"/>
+    <text x="124" y="124" font-size="10" fill="#374151">Align entry with HTF</text>
+  </g>
+</svg>

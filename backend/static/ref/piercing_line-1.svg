@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g stroke="#111827" fill="none">
+    <text x="10" y="18" font-size="12" fill="#374151">Piercing Line (bullish, 2-candle)</text>
+    <!-- Candle 1: long bearish -->
+    <line x1="120" y1="40" x2="120" y2="170" stroke="#9ca3af"/>
+    <rect x="100" y="80" width="40" height="70" fill="#ef4444" stroke="#991b1b"/>
+    <!-- Candle 2: bullish opens below prior low, closes into prior body >50% -->
+    <line x1="200" y1="40" x2="200" y2="170" stroke="#9ca3af"/>
+    <rect x="180" y="110" width="40" height="60" fill="#10b981" stroke="#065f46"/>
+    <line x1="160" y1="115" x2="220" y2="115" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <text x="224" y="119" font-size="10" fill="#374151">≥ 50% into prior body</text>
+  </g>
+</svg>

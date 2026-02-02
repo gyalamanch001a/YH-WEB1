@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520">
+  <style>
+    .title{font:700 20px sans-serif;fill:#111}
+    .sub{font:600 15px sans-serif;fill:#222}
+    .label{font:500 12px sans-serif;fill:#333}
+    .axis{stroke:#888;stroke-width:1}
+    .line{fill:none;stroke:#2a6fdb;stroke-width:2}
+    .tail{fill:none;stroke:#d62828;stroke-width:2}
+    .box{fill:#fef6e7;stroke:#ff9900;stroke-width:2}
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="20" y="36" class="title">Black Swan / Tail-Risk Concept</text>
+  <text x="20" y="60" class="label">Barbell + Convexity: small carry cost, outsized protection in extreme left-tail events</text>
+
+  <g transform="translate(20,90)">
+    <text x="0" y="0" class="sub">Return Distribution (schematic)</text>
+    <line x1="0" y1="20" x2="340" y2="20" class="axis"/>
+    <line x1="0" y1="20" x2="0" y2="140" class="axis"/>
+    <path d="M 0 120 C 60 10, 120 10, 180 80 S 300 160, 340 120" class="line"/>
+    <path d="M 160 120 C 200 100, 240 80, 340 20" class="tail"/>
+    <text x="200" y="105" class="label" fill="#d62828">Left-tail protection</text>
+  </g>
+
+  <g transform="translate(400,90)">
+    <rect class="box" x="0" y="0" width="450" height="120" rx="10"/>
+    <text x="16" y="24" class="sub">Barbell Allocation</text>
+    <text x="16" y="46" class="label">• Core: conservative/robust assets (treasuries/cash equivalents)</text>
+    <text x="16" y="66" class="label">• Tail Hedge: long convexity (OTM puts, long vol, crisis alpha)</text>
+    <text x="16" y="86" class="label">• Rebalance discipline, cost control</text>
+  </g>
+
+  <g transform="translate(20,250)">
+    <rect class="box" x="0" y="0" width="830" height="140" rx="10"/>
+    <text x="16" y="24" class="sub">Implementation Notes</text>
+    <text x="16" y="46" class="label">• Define trigger events and monetization rules for hedges</text>
+    <text x="16" y="66" class="label">• Consider correlation breakdowns, liquidity crunch, gaps</text>
+    <text x="16" y="86" class="label">• Stress tests and scenario analysis; acknowledge path dependency</text>
+    <text x="16" y="106" class="label">• Track carry costs vs crisis benefits</text>
+  </g>
+</svg>

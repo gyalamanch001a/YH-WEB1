@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YGH • Self-Learning Trading Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="light" data-page-mode="static" data-active-tab="self-learning">
+    <div id="global-progress" class="progress top-progress" style="display:none;"><div class="bar"></div></div>
+    <script>
+      (function(){
+        const m = localStorage.getItem('theme_mode') || 'light';
+        document.documentElement.dataset.theme = m;
+        document.body.className = m;
+      })();
+    </script>
+    <header class="topbar">
+      <div class="brand">YGH</div>
+      <nav class="menu">
+        <a class="menu-item" data-tab="main" href="/">Main</a>
+        <a class="menu-item" data-tab="fin" href="/static/fin.html">FIN-C</a>
+        <a class="menu-item" data-tab="top" href="/static/top.html">Top Stocks</a>
+        <a class="menu-item" data-tab="news" href="/static/news.html">News Search</a>
+        <a class="menu-item" data-tab="learning" href="/static/learning.html">Learning</a>
+        <a class="menu-item" data-tab="docs" href="/static/docs.html">Docs</a>
+        <a class="menu-item" data-tab="about" href="/static/about.html">About</a>
+        <span style="flex:1"></span>
+        <button id="theme-toggle" class="menu-item" data-tab="_none" title="Toggle dark mode">🌓</button>
+        <a class="menu-item" data-tab="agents" href="/static/agents.html">Agents</a>
+        <a class="menu-item" data-tab="agent-run" href="/static/agent-run.html">Agent Run</a>
+        <a class="menu-item" data-tab="stats" href="/static/stats.html">Stats</a>
+        <a class="menu-item" data-tab="stock" href="/static/stock.html">Stock</a>
+        <a class="menu-item" data-tab="tickers" href="/static/tickers.html">Tickers</a>
+        <a class="menu-item" data-tab="api" href="/static/api.html">API</a>
+        <a class="menu-item active" data-tab="self-learning" href="/static/trading-agent-self-learning.html">Self-Learning</a>
+              <a class="menu-item" data-tab="trading-agent" href="/static/trading-agent.html">Trading Agent</a>
+        <a class="menu-item" data-tab="self-learning" href="/static/trading-agent-self-learning.html">Self-Learning</a>
+</nav>
+      <div class="health">
+        <span id="llm-badge" class="badge" title="LLM provider and model">LLM: …</span>
+        <span id="stock-mode-pill" class="badge subtle" title="Current API target">API: …</span>
+        <span id="health">Checking…</span>
+        <div class="llm-switch">
+          <label for="llm-provider" class="sr-only">Provider</label>
+          <select id="llm-provider" title="LLM provider">
+            <option value="mock">Mock</option>
+            <option value="openai">OpenAI</option>
+          </select>
+          <input id="llm-model" placeholder="gpt-4o-mini" title="Model (OpenAI)" />
+          <button id="llm-apply" title="Apply LLM settings">Apply</button>
+        </div>
+        <div class="api-switch">
+          <label for="api-target" class="sr-only">API Target</label>
+          <select id="api-target" title="API target">
+            <option value="">same-origin</option>
+            <option value="http://127.0.0.1:8000">127.0.0.1:8000</option>
+            <option value="http://127.0.0.1:8001">127.0.0.1:8001</option>
+          </select>
+          <button id="api-apply" title="Apply API target">Apply</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="tab active" id="tab-self-learning">
+        <h2>Self-Learning Trading Agent</h2>
+        <div class="card">
+          <p class="meta">Supervisor routes tasks to workers: Research Agent (web), Video Agent (transcript), Document Agent (PDF). Database Agent persists knowledge and snapshots.</p>
+          <div class="grid two" style="gap:12px;align-items:flex-start;">
+            <div class="field-group">
+              <label for="sl-url">Source URL (web page, PDF, transcript/video)</label>
+              <input id="sl-url" placeholder="https://example.com/article-or-pdf" />
+              <label for="sl-notes" class="meta">Notes / tags</label>
+              <input id="sl-notes" placeholder="optional notes" />
+            </div>
+            <div class="field-group">
+              <label for="sl-type">Source Type</label>
+              <select id="sl-type">
+                <option value="web">Web Page</option>
+                <option value="pdf">PDF</option>
+                <option value="transcript">Transcript / Video</option>
+              </select>
+              <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px;">
+                <button id="sl-ingest">Ingest</button>
+                <button id="sl-train" class="secondary">Train Agent</button>
+                <button id="sl-shutdown" class="secondary">Pause/Shutdown</button>
+                <button id="sl-resume" class="secondary">Resume</button>
+              </div>
+              <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px;">
+                <button id="sl-snapshot" class="secondary">Create Snapshot</button>
+                <select id="sl-revert-name" style="min-width:160px;"></select>
+                <button id="sl-revert" class="secondary">Revert</button>
+              </div>
+              <div id="sl-feedback" class="meta"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="sl-status-card">
+          <div class="row" style="gap:8px;flex-wrap:wrap;">
+            <button id="sl-refresh">Refresh Status</button>
+            <span class="meta" id="sl-status-text">Status pending…</span>
+            <span class="badge subtle" id="sl-phase">waiting</span>
+          </div>
+          <div class="grid three" style="gap:8px;">
+            <div><strong>Queue</strong>: <span id="sl-queue">0</span></div>
+            <div><strong>Paused</strong>: <span id="sl-paused">false</span></div>
+            <div><strong>Active Snapshot</strong>: <span id="sl-active-snap">—</span></div>
+          </div>
+          <div><strong>Last Task</strong>: <span id="sl-last-task">—</span></div>
+          <div class="meta" id="sl-last-error"></div>
+        </div>
+
+        <div class="card" id="sl-knowledge">
+          <div class="row" style="gap:8px;flex-wrap:wrap;">
+            <h3 style="margin:0;">Recent Knowledge</h3>
+            <button id="sl-knowledge-refresh" class="secondary">Refresh</button>
+          </div>
+          <div id="sl-knowledge-list" class="table-wrap">No entries yet.</div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function(){
+        const qs = (s, r=document) => r.querySelector(s);
+        const apiBase = (() => {
+          try { const saved = localStorage.getItem('api_base'); if (saved) return saved.replace(/\/$/, ''); } catch {}
+          return '';
+        })();
+        const apiUrl = (url) => apiBase ? `${apiBase}${url}` : url;
+        const progress = {
+          start(){ const b = qs('#global-progress .bar'); if (b) { b.style.width='10%'; b.parentElement.style.display='block'; }},
+          tick(p){ const b = qs('#global-progress .bar'); if (b) b.style.width=p+'%'; },
+          done(){ const b = qs('#global-progress .bar'); if (b) { b.style.width='100%'; setTimeout(()=>{ b.parentElement.style.display='none'; b.style.width='0%'; }, 250);} }
+        };
+        const safeFetch = async (url, opts={}) => {
+          try {
+            progress.start();
+            const res = await fetch(apiUrl(url), { cache:'no-store', ...opts });
+            progress.tick(70);
+            const ct = res.headers.get('content-type') || '';
+            const body = ct.includes('application/json') ? await res.json() : await res.text();
+            progress.done();
+            if (!res.ok) throw new Error((body && body.error) || res.statusText || 'Request failed');
+            return body;
+          } catch (e) {
+            progress.done();
+            return { error: e.message || String(e) };
+          }
+        };
+
+        const fmtTask = (t) => {
+          if (!t) return '—';
+          return `${t.role || ''} ${t.source_type || ''} :: ${t.url || ''} :: ${t.status || ''}`;
+        };
+
+        const loadSnapshots = async () => {
+          const res = await safeFetch('/api/learning/snapshots');
+          const sel = qs('#sl-revert-name');
+          if (!sel) return;
+          sel.innerHTML = '';
+          if (!res || res.error) return;
+          (res.snapshots || []).forEach(name => {
+            const opt = document.createElement('option');
+            opt.value = name; opt.textContent = name;
+            sel.appendChild(opt);
+          });
+        };
+
+        const refreshStatus = async () => {
+          const out = qs('#sl-status-text');
+          const res = await safeFetch('/api/learning/status');
+          if (!res || res.error) {
+            if (out) out.textContent = res.error || 'Error loading status';
+            return;
+          }
+          qs('#sl-queue')?.textContent = res.queue_length ?? 0;
+          qs('#sl-paused')?.textContent = String(res.paused ?? false);
+          qs('#sl-active-snap')?.textContent = res.active_snapshot || '—';
+          qs('#sl-last-task')?.textContent = fmtTask(res.last_task);
+          qs('#sl-last-error')?.textContent = res.last_error ? `Error: ${res.last_error}` : '';
+          if (out) out.textContent = 'Status updated';
+          const phase = qs('#sl-phase');
+          if (phase) {
+            if (res.paused) phase.textContent = 'stopped';
+            else if ((res.queue_length ?? 0) > 0) phase.textContent = 'running';
+            else phase.textContent = 'waiting';
+          }
+          await loadSnapshots();
+        };
+
+        const renderKnowledge = (items) => {
+          if (!items || !items.length) return '<div class="meta">No entries yet.</div>';
+          return items.map(e => `
+            <div class="card">
+              <div><strong>${e.role || 'Agent'}</strong> · ${e.tool || ''} · ${e.created_at || ''}</div>
+              <div class="meta">${e.source || ''}</div>
+              <div>${(e.summary || '').slice(0, 320)}${(e.summary || '').length > 320 ? '…' : ''}</div>
+              <div class="meta">Notes: ${e.notes || '—'}</div>
+            </div>
+          `).join('');
+        };
+
+        const refreshKnowledge = async () => {
+          const res = await safeFetch('/api/learning/knowledge?limit=20');
+          const wrap = qs('#sl-knowledge-list');
+          if (!wrap) return;
+          if (!res || res.error) {
+            wrap.innerHTML = `<div class="meta error">${res.error || 'Unable to load knowledge.'}</div>`;
+            return;
+          }
+          wrap.innerHTML = renderKnowledge(res.items || []);
+        };
+
+        const ingest = async () => {
+          const url = qs('#sl-url')?.value?.trim();
+          const type = qs('#sl-type')?.value || 'web';
+          const notes = qs('#sl-notes')?.value || '';
+          const fb = qs('#sl-feedback');
+          if (fb) fb.textContent = '';
+          const res = await safeFetch('/api/learning/ingest', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url, type, notes })
+          });
+          if (res && !res.error) {
+            if (fb) fb.textContent = `Queued ${res.task_id} (queue ${res.queue_length})`;
+            refreshStatus();
+          } else if (fb) {
+            fb.textContent = res.error || 'Failed to queue';
+          }
+        };
+
+        const trainSeeds = [
+          { url: 'https://www.investopedia.com/trading/', type: 'web', notes: 'trading basics' },
+          { url: 'https://www.tradingview.com/ideas/education/', type: 'web', notes: 'indicator ideas' },
+          { url: 'https://www.cftc.gov/LearnAndProtect', type: 'web', notes: 'futures basics' },
+          { url: 'https://www.investopedia.com/options-basics-tutorial-4583012', type: 'web', notes: 'options basics' },
+          { url: 'https://www.sec.gov/oiea/investor-alerts-and-bulletins/ib_crypto', type: 'web', notes: 'crypto risk' },
+          { url: 'https://www.mql5.com/en/articles', type: 'web', notes: 'algo/indicators' },
+          { url: 'https://www.khanacademy.org/economics-finance-domain/core-finance/stock-and-bonds', type: 'web', notes: 'markets' },
+          { url: 'https://www.nasdaq.com/market-activity/stocks', type: 'web', notes: 'market activity' }
+        ];
+
+        const trainAgent = async () => {
+          const fb = qs('#sl-feedback');
+          let queued = 0;
+          for (const seed of trainSeeds) {
+            const res = await safeFetch('/api/learning/ingest', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(seed)
+            });
+            if (res && !res.error) queued += 1;
+          }
+          if (fb) fb.textContent = `Train queued ${queued}/${trainSeeds.length} seeds`;
+          refreshStatus();
+        };
+
+        const snapshot = async () => {
+          const fb = qs('#sl-feedback');
+          const res = await safeFetch('/api/learning/snapshot', { method:'POST' });
+          if (fb) fb.textContent = res && !res.error ? `Snapshot ${res.snapshot}` : (res.error || 'Snapshot failed');
+          await loadSnapshots();
+          await refreshStatus();
+        };
+
+        const revert = async () => {
+          const sel = qs('#sl-revert-name');
+          if (!sel || !sel.value) return;
+          const fb = qs('#sl-feedback');
+          const res = await safeFetch('/api/learning/revert', {
+            method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ name: sel.value })
+          });
+          if (fb) fb.textContent = res && !res.error ? `Reverted to ${sel.value}` : (res.error || 'Revert failed');
+          await refreshKnowledge();
+          await refreshStatus();
+        };
+
+        qs('#sl-ingest')?.addEventListener('click', ingest);
+        qs('#sl-refresh')?.addEventListener('click', refreshStatus);
+        qs('#sl-knowledge-refresh')?.addEventListener('click', refreshKnowledge);
+        qs('#sl-snapshot')?.addEventListener('click', snapshot);
+        qs('#sl-revert')?.addEventListener('click', revert);
+        qs('#sl-shutdown')?.addEventListener('click', async () => { await safeFetch('/api/learning/shutdown', { method:'POST' }); refreshStatus(); });
+        qs('#sl-resume')?.addEventListener('click', async () => { await safeFetch('/api/learning/resume', { method:'POST' }); refreshStatus(); });
+        qs('#sl-train')?.addEventListener('click', trainAgent);
+
+        refreshStatus();
+        refreshKnowledge();
+      })();
+    </script>
+  </body>
+</html>

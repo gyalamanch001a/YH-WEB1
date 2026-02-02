@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YGH • Market Activity</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="light" data-page-mode="static" data-active-tab="market">
+    <div id="global-progress" class="progress top-progress" style="display:none;"><div class="bar"></div></div>
+    <script>
+      (function(){
+        const m = localStorage.getItem('theme_mode') || 'light';
+        document.documentElement.dataset.theme = m;
+        document.body.className = m;
+      })();
+    </script>
+    <header class="topbar">
+      <div class="brand">YGH</div>
+      <nav class="menu">
+        <a class="menu-item" data-tab="main" href="/">Main</a>
+        <a class="menu-item" data-tab="fin" href="/static/fin.html">FIN-C</a>
+        <a class="menu-item" data-tab="news" href="/static/news.html">News Search</a>
+        <a class="menu-item" data-tab="learning" href="/static/learning.html">Learning</a>
+        <a class="menu-item" data-tab="docs" href="/static/docs.html">Docs</a>
+        <a class="menu-item" data-tab="about" href="/static/about.html">About</a>
+        <span style="flex:1"></span>
+        <a class="menu-item" data-tab="agents" href="/static/agents.html">Agents</a>
+        <a class="menu-item" data-tab="agent-run" href="/static/agent-run.html">Agent Run</a>
+        <a class="menu-item" data-tab="stats" href="/static/stats.html">Stats</a>
+        <a class="menu-item" data-tab="stock" href="/static/stock.html">Stock</a>
+        <a class="menu-item" data-tab="api" href="/static/api.html">API</a>
+        <a class="menu-item active" data-tab="market" href="/static/market.html">Market</a>
+      </nav>
+      <div class="health">
+        <span id="llm-badge" class="badge" title="LLM provider and model">LLM: …</span>
+        <span id="stock-mode-pill" class="badge subtle" title="Current stock data mode">Stock mode: …</span>
+        <span id="health">Checking…</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="tab active">
+        <h2>Nasdaq Market Activity</h2>
+        <div class="row actions">
+          <button id="market-refresh">Refresh</button>
+          <select id="market-agent"></select>
+          <button id="market-train" class="secondary" title="Add as knowledge to selected agent">Train Agent</button>
+          <span id="market-spinner" class="spinner" style="display:none"></span>
+        </div>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Most Active</h3>
+            <ul id="market-most" class="list"></ul>
+          </div>
+          <div class="card">
+            <h3>Top Gainers</h3>
+            <ul id="market-gainers" class="list"></ul>
+          </div>
+          <div class="card">
+            <h3>Top Losers</h3>
+            <ul id="market-losers" class="list"></ul>
+          </div>
+          <div class="card">
+            <h3>Retail Top 5</h3>
+            <ul id="market-retail" class="list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js?v=dev"></script>
+  </body>
+</html>

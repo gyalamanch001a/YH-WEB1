@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YGH • News Search</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="light" data-page-mode="static" data-active-tab="news">
+    <div id="global-progress" class="progress top-progress" style="display:none;"><div class="bar"></div></div>
+    <script>
+      (function(){
+        const m = localStorage.getItem('theme_mode') || 'light';
+        document.documentElement.dataset.theme = m;
+        document.body.className = m;
+      })();
+    </script>
+    <header class="topbar">
+      <div class="brand">YGH</div>
+      <nav class="menu">
+        <a class="menu-item" data-tab="main" href="/">Main</a>
+        <a class="menu-item" data-tab="fin" href="/static/fin.html">FIN-C</a>
+        <a class="menu-item active" data-tab="news" href="/static/news.html">News Search</a>
+        <a class="menu-item" data-tab="learning" href="/static/learning.html">Learning</a>
+        <a class="menu-item" data-tab="docs" href="/static/docs.html">Docs</a>
+        <a class="menu-item" data-tab="about" href="/static/about.html">About</a>
+        <span style="flex:1"></span>
+        <button id="theme-toggle" class="menu-item" data-tab="_none" title="Toggle dark mode">🌓</button>
+        <a class="menu-item" data-tab="agents" href="/static/agents.html">Agents</a>
+        <a class="menu-item" data-tab="agent-run" href="/static/agent-run.html">Agent Run</a>
+        <a class="menu-item" data-tab="stats" href="/static/stats.html">Stats</a>
+        <a class="menu-item" data-tab="stock" href="/static/stock.html">Stock</a>
+        <a class="menu-item" data-tab="api" href="/static/api.html">API</a>
+      </nav>
+      <div class="health">
+        <span id="llm-badge" class="badge" title="LLM provider and model">LLM: …</span>
+        <span id="stock-mode-pill" class="badge subtle" title="Current stock data mode">Stock mode: …</span>
+        <span id="health">Checking…</span>
+        <div class="llm-switch">
+          <label for="llm-provider" class="sr-only">Provider</label>
+          <select id="llm-provider" title="LLM provider">
+            <option value="mock">Mock</option>
+            <option value="openai">OpenAI</option>
+          </select>
+          <input id="llm-model" placeholder="gpt-4o-mini" title="Model (OpenAI)" />
+          <button id="llm-apply" title="Apply LLM settings">Apply</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="tab-news" class="tab active">
+        <h2>Discover Stocks from News</h2>
+        <form id="news-form" class="card form-grid">
+          <label>
+            Topic / Query
+            <input id="news-query" placeholder="AI chips momentum" />
+          </label>
+          <label>
+            Top N
+            <input id="news-topn" type="number" value="3" min="1" max="10" />
+          </label>
+          <label class="row">
+            <input type="checkbox" id="news-intraday" /> Use real-time price
+          </label>
+          <div class="row actions"><button type="submit">Discover</button></div>
+        </form>
+        <div id="news-out" class="card">
+          <div id="news-meta" class="meta"></div>
+          <div class="table-wrap">
+            <table class="table" id="news-table">
+              <thead>
+                <tr>
+                  <th>Ticker</th><th>Price</th><th>RSI</th><th>ATR</th><th>Notes</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <h4>Sources</h4>
+          <ul id="news-sources" class="list"></ul>
+          <hr />
+          <div class="row" style="align-items:center; gap:8px;">
+            <h3 style="margin:0">Latest Market Activity (Nasdaq)</h3>
+            <span id="news-activity-meta" class="meta"></span>
+            <span style="flex:1"></span>
+            <button id="news-activity-refresh" class="secondary">Refresh</button>
+          </div>
+          <div class="grid cols-2" style="margin-top:8px;">
+            <div>
+              <h4>Most Active</h4>
+              <ul id="news-market-most" class="list"></ul>
+            </div>
+            <div>
+              <h4>Top Gainers</h4>
+              <ul id="news-market-gainers" class="list"></ul>
+            </div>
+            <div>
+              <h4>Top Losers</h4>
+              <ul id="news-market-losers" class="list"></ul>
+            </div>
+            <div>
+              <h4>Retail Top 5</h4>
+              <ul id="news-market-retail" class="list"></ul>
+            </div>
+          </div>
+          <hr />
+          <div class="row" style="align-items:center; gap:8px;">
+            <h3 style="margin:0">Latest News</h3>
+            <span class="meta">Sourced from Nasdaq Market Activity</span>
+          </div>
+          <ul id="news-trending" class="list"></ul>
+        </div>
+      </section>
+    </main>
+
+  <script src="/static/app.js?v=dev"></script>
+  </body>
+</html>

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YGH • Tickers</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="light" data-page-mode="static" data-active-tab="tickers">
+    <div id="global-progress" class="progress top-progress" style="display:none;"><div class="bar"></div></div>
+    <script>
+      (function(){
+        const m = localStorage.getItem('theme_mode') || 'light';
+        document.documentElement.dataset.theme = m;
+        document.body.className = m;
+      })();
+    </script>
+    <header class="topbar">
+      <div class="brand">YGH</div>
+      <nav class="menu">
+        <a class="menu-item" data-tab="main" href="/">Main</a>
+        <a class="menu-item" data-tab="fin" href="/static/fin.html">FIN-C</a>
+        <a class="menu-item" data-tab="news" href="/static/news.html">News Search</a>
+        <a class="menu-item" data-tab="learning" href="/static/learning.html">Learning</a>
+        <a class="menu-item" data-tab="docs" href="/static/docs.html">Docs</a>
+        <a class="menu-item" data-tab="about" href="/static/about.html">About</a>
+        <span style="flex:1"></span>
+        <button id="theme-toggle" class="menu-item" data-tab="_none" title="Toggle dark mode">🌓</button>
+        <a class="menu-item" data-tab="agents" href="/static/agents.html">Agents</a>
+        <a class="menu-item" data-tab="agent-run" href="/static/agent-run.html">Agent Run</a>
+        <a class="menu-item" data-tab="stats" href="/static/stats.html">Stats</a>
+        <a class="menu-item" data-tab="stock_board" href="/static/stock_board.html">Stock Board</a>
+        <a class="menu-item" data-tab="stock" href="/static/stock.html">Stock</a>
+        <a class="menu-item active" data-tab="tickers" href="/static/tickers.html">Tickers</a>
+        <a class="menu-item" data-tab="api" href="/static/api.html">API</a>
+        <a class="menu-item" data-tab="trading-agent" href="/static/trading-agent.html">Trading Agent</a>
+        <a class="menu-item" data-tab="self-learning" href="/static/trading-agent-self-learning.html">Self-Learning</a>
+      </nav>
+      <div class="health">
+        <span id="llm-badge" class="badge" title="LLM provider and model">LLM: …</span>
+        <span id="stock-mode-pill" class="badge subtle" title="Current stock data mode">Stock mode: …</span>
+        <span id="health">Checking…</span>
+        <div class="llm-switch">
+          <label for="llm-provider" class="sr-only">Provider</label>
+          <select id="llm-provider" title="LLM provider">
+            <option value="mock">Mock</option>
+            <option value="openai">OpenAI</option>
+          </select>
+          <input id="llm-model" placeholder="gpt-4o-mini" title="Model (OpenAI)" />
+          <button id="llm-apply" title="Apply LLM settings">Apply</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="tab-tickers" class="tab active">
+        <h2>Tickers & Reference Links</h2>
+        <div class="card">
+          <p>Quick launch a ticker across core sources. Enter a symbol to open reference tabs.</p>
+          <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;">
+            <label style="flex:1;min-width:200px;">Symbol
+              <input id="ticker-input" placeholder="AAPL" />
+            </label>
+            <button id="ticker-open" type="button">Open sources</button>
+            <button id="ticker-snapshot" type="button">Load Finviz snapshot</button>
+            <span id="ticker-hint" class="meta">Opens in new tabs; snapshot renders below.</span>
+          </div>
+          <div id="ticker-finviz-status" class="meta">Enter a symbol and load the Finviz snapshot.</div>
+          <div id="ticker-finviz-table"></div>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+          <div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <h3 style="margin:0;">Daily Movers (live)</h3>
+              <div class="meta" id="dm-status">Loading…</div>
+            </div>
+            <div class="row" style="gap:6px;align-items:center;">
+              <button id="dm-refresh" type="button">Refresh</button>
+            </div>
+          </div>
+          <div class="grid two" style="gap:12px;margin-top:8px;">
+            <div class="card subtle" style="margin:0;padding:12px;">
+              <div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h4 style="margin:0;">Top 10 Gainers</h4>
+                <span class="meta" id="dm-gainers-status">Loading…</span>
+              </div>
+              <div class="table-wrap" id="dm-gainers-table"></div>
+            </div>
+            <div class="card subtle" style="margin:0;padding:12px;">
+              <div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h4 style="margin:0;">Top 10 Losers</h4>
+                <span class="meta" id="dm-losers-status">Loading…</span>
+              </div>
+              <div class="table-wrap" id="dm-losers-table"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+          <div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3 style="margin:0;">Finviz Screener (live)</h3>
+            <div class="row" style="gap:6px;align-items:center;">
+              <label class="meta">Signal
+                <select id="fv-signal">
+                  <option value="">All</option>
+                  <option value="ta_topgainers">Top Gainers</option>
+                  <option value="ta_losers">Top Losers</option>
+                  <option value="ta_unusualvolume">Unusual Volume</option>
+                  <option value="ta_newhigh">New High</option>
+                  <option value="ta_newlow">New Low</option>
+                </select>
+              </label>
+              <button id="fv-prev" type="button">Prev</button>
+              <span id="fv-page-meta" class="meta">Page 1</span>
+              <button id="fv-next" type="button">Next</button>
+            </div>
+          </div>
+          <div id="fv-status" class="meta">Loading…</div>
+          <div class="table-wrap" id="fv-table"></div>
+        </div>
+
+        <div class="grid three" style="margin-top:12px;">
+          <div class="card">
+            <h3>US Equity Index Movers</h3>
+            <ul class="list">
+              <li><a href="https://finviz.com/map.ashx?t=sec" target="_blank" rel="noopener noreferrer">Finviz heatmap</a></li>
+              <li><a href="https://finance.yahoo.com/markets/stocks/actives" target="_blank" rel="noopener noreferrer">Most active</a></li>
+              <li><a href="https://finance.yahoo.com/markets/stocks/gainers" target="_blank" rel="noopener noreferrer">Top gainers</a></li>
+              <li><a href="https://finance.yahoo.com/markets/stocks/losers" target="_blank" rel="noopener noreferrer">Top losers</a></li>
+              <li><a href="https://www.marketwatch.com/tools/screener/market-movers" target="_blank" rel="noopener noreferrer">MarketWatch movers</a></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Futures Snapshot</h3>
+            <ul class="list">
+              <li><a href="https://www.cmegroup.com/markets/equities.html" target="_blank" rel="noopener noreferrer">CME equity futures</a></li>
+              <li><a href="https://www.barchart.com/futures/most-active" target="_blank" rel="noopener noreferrer">Most active</a></li>
+              <li><a href="https://www.tradingview.com/markets/futures/quotes-all/" target="_blank" rel="noopener noreferrer">TradingView board</a></li>
+              <li><a href="https://www.investing.com/indices/indices-futures" target="_blank" rel="noopener noreferrer">Index futures</a></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>FX & Rates</h3>
+            <ul class="list">
+              <li><a href="https://www.tradingview.com/markets/currencies/" target="_blank" rel="noopener noreferrer">Forex board</a></li>
+              <li><a href="https://www.marketwatch.com/tools/markets/forex" target="_blank" rel="noopener noreferrer">MarketWatch FX</a></li>
+              <li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates" target="_blank" rel="noopener noreferrer">UST yields</a></li>
+              <li><a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener noreferrer">10Y yield (FRED)</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function(){
+        const btn = document.getElementById('ticker-open');
+        const input = document.getElementById('ticker-input');
+        const snap = document.getElementById('ticker-snapshot');
+        const finvizStatus = document.getElementById('ticker-finviz-status');
+        const finvizTable = document.getElementById('ticker-finviz-table');
+        if (!btn || !input) return;
+        const sources = [
+          (t) => `https://finance.yahoo.com/quote/${t}`,
+          (t) => `https://finance.yahoo.com/quote/${t}/key-statistics`,
+          (t) => `https://finviz.com/quote.ashx?t=${t}`,
+          (t) => `https://www.nasdaq.com/market-activity/stocks/${t.toLowerCase()}`,
+          (t) => `https://www.tradingview.com/symbols/${t}/`,
+          (t) => `https://www.sec.gov/edgar/search/#/q=${encodeURIComponent(t)}`
+        ];
+        btn.addEventListener('click', () => {
+          const sym = (input.value || '').trim().toUpperCase();
+          if (!sym) { input.focus(); return; }
+          sources.forEach(fn => { try { window.open(fn(sym), '_blank', 'noopener'); } catch(e){} });
+        });
+        input.addEventListener('keyup', (ev) => { if (ev.key === 'Enter') btn.click(); });
+
+        const renderFinviz = (data) => {
+          const rows = (data && data.rows) || [];
+          if (!rows.length) return '<div class="meta">No Finviz snapshot.</div>';
+          const peers = Array.isArray(data && data.peers) ? data.peers : [];
+          const held = Array.isArray(data && data.held_by) ? data.held_by : [];
+          const chips = (arr, label) => arr.length ? `<div class="row" style="gap:6px;flex-wrap:wrap;"><strong>${label}:</strong>${arr.map(x=>`<span class=\"badge subtle\">${x}</span>`).join('')}</div>` : '';
+          const trs = rows.map(r => {
+            const cells = (r || []).map(c => `<td><div class="meta">${c && c.label ? c.label : ''}</div><div>${c && c.value ? c.value : ''}</div></td>`).join('');
+            return `<tr>${cells}</tr>`;
+          }).join('');
+          const link = data && data.url ? `<a href="${data.url}" target="_blank" rel="noopener noreferrer">Open Finviz</a>` : '';
+          return `${chips(peers,'Peers')}${chips(held,'Held by')}<div class="table-wrap"><table class="table">${trs}</table></div>${link ? `<div class="meta">${link}</div>` : ''}`;
+        };
+
+        const loadSnapshot = async () => {
+          const sym = (input.value || '').trim().toUpperCase();
+          if (!sym) { input.focus(); return; }
+          if (finvizStatus) finvizStatus.textContent = `Loading Finviz snapshot for ${sym}…`;
+          if (finvizTable) finvizTable.innerHTML = '';
+          try {
+            const r = await fetch(`/api/finviz/snapshot?ticker=${encodeURIComponent(sym)}`);
+            const data = await r.json();
+            if (!r.ok || (data && data.error)) {
+              if (finvizStatus) finvizStatus.textContent = `Error loading snapshot for ${sym}: ${(data && data.error) || r.status}`;
+              return;
+            }
+            if (finvizStatus) finvizStatus.textContent = `Finviz snapshot for ${sym}`;
+            if (finvizTable) finvizTable.innerHTML = renderFinviz(data);
+          } catch (e) {
+            if (finvizStatus) finvizStatus.textContent = `Error loading snapshot for ${sym}.`;
+          }
+        };
+
+        if (snap) snap.addEventListener('click', loadSnapshot);
+        // Prefill a default example for quick testing
+        if (input && !input.value) input.value = 'NVDA';
+
+        // Daily movers (live) and Finviz screener (live)
+        const state = {
+          fvPage: 1,
+          fvSignal: '',
+          fvTotalRows: null,
+          fvMode: 'export'
+        };
+        const dmSignals = [
+          { key: 'gainers', signal: 'ta_topgainers', statusId: 'dm-gainers-status', tableId: 'dm-gainers-table', label: 'Top gainers' },
+          { key: 'losers', signal: 'ta_losers', statusId: 'dm-losers-status', tableId: 'dm-losers-table', label: 'Top losers' }
+        ];
+        const el = {
+          dmStatus: document.getElementById('dm-status'),
+          dmRefresh: document.getElementById('dm-refresh'),
+          dmGainersStatus: document.getElementById('dm-gainers-status'),
+          dmLosersStatus: document.getElementById('dm-losers-status'),
+          dmGainersTable: document.getElementById('dm-gainers-table'),
+          dmLosersTable: document.getElementById('dm-losers-table'),
+          fvTable: document.getElementById('fv-table'),
+          fvStatus: document.getElementById('fv-status'),
+          fvPrev: document.getElementById('fv-prev'),
+          fvNext: document.getElementById('fv-next'),
+          fvMeta: document.getElementById('fv-page-meta'),
+          fvSignal: document.getElementById('fv-signal')
+        };
+        const renderScreener = (rows) => {
+          if (!rows || !rows.length) return '<div class="meta">No rows.</div>';
+          const tr = rows.map(r => `<tr><td>${r.ticker}</td><td>${r.company}</td><td>${r.sector}</td><td>${r.industry}</td><td>${r.country}</td><td>${r.market_cap}</td><td>${r.pe}</td><td>${r.price}</td><td>${r.change}</td><td>${r.volume}</td></tr>`).join('');
+          return `<table class="table"><thead><tr><th>Ticker</th><th>Company</th><th>Sector</th><th>Industry</th><th>Country</th><th>Market Cap</th><th>P/E</th><th>Price</th><th>Change</th><th>Volume</th></tr></thead><tbody>${tr}</tbody></table>`;
+        };
+        const renderDailyMovers = (rows) => {
+          const top = (rows || []).slice(0, 10);
+          if (!top.length) return '<div class="meta">No rows.</div>';
+          const tr = top.map(r => `<tr><td>${r.ticker}</td><td>${r.company}</td><td>${r.price}</td><td>${r.change}</td><td>${r.volume}</td></tr>`).join('');
+          return `<table class="table"><thead><tr><th>Ticker</th><th>Company</th><th>Price</th><th>Change</th><th>Volume</th></tr></thead><tbody>${tr}</tbody></table>`;
+        };
+        const loadDailyMovers = async () => {
+          if (el.dmStatus) el.dmStatus.textContent = 'Loading gainers and losers…';
+          dmSignals.forEach(s => {
+            const statusEl = document.getElementById(s.statusId);
+            if (statusEl) statusEl.textContent = 'Loading…';
+          });
+          try {
+            const results = await Promise.all(dmSignals.map(async (s) => {
+              const r = await fetch(`/api/finviz/screener?page=1&signal=${encodeURIComponent(s.signal)}`);
+              const data = await r.json();
+              return { meta: s, res: r, data };
+            }));
+            results.forEach(({ meta, res, data }) => {
+              const statusEl = document.getElementById(meta.statusId);
+              const tableEl = document.getElementById(meta.tableId);
+              if (!res.ok || (data && data.error)) {
+                if (statusEl) statusEl.textContent = `Error: ${(data && data.error) || res.status}`;
+                if (tableEl) tableEl.innerHTML = '<div class="meta">No rows.</div>';
+                return;
+              }
+              if (statusEl) statusEl.textContent = `Source: finviz.com (${data.mode || 'export'})`;
+              if (tableEl) tableEl.innerHTML = renderDailyMovers((data && data.rows) || []);
+            });
+            if (el.dmStatus) el.dmStatus.textContent = 'Updated gainers and losers.';
+          } catch (e) {
+            if (el.dmStatus) el.dmStatus.textContent = 'Error loading movers.';
+            dmSignals.forEach(s => {
+              const statusEl = document.getElementById(s.statusId);
+              const tableEl = document.getElementById(s.tableId);
+              if (statusEl) statusEl.textContent = 'Error';
+              if (tableEl) tableEl.innerHTML = '<div class="meta">No rows.</div>';
+            });
+          }
+        };
+        const loadScreener = async (page) => {
+          state.fvPage = Math.max(1, page||1);
+          const signalQuery = state.fvSignal ? `&signal=${encodeURIComponent(state.fvSignal)}` : '';
+          if (el.fvStatus) el.fvStatus.textContent = `Loading page ${state.fvPage}…`;
+          try {
+            const r = await fetch(`/api/finviz/screener?page=${state.fvPage}${signalQuery}`);
+            const data = await r.json();
+            if (!r.ok || (data && data.error)) {
+              if (el.fvStatus) el.fvStatus.textContent = `Error loading page ${state.fvPage}: ${(data && data.error) || r.status}`;
+              return;
+            }
+            state.fvTotalRows = data.total_rows || null;
+            state.fvMode = data.mode || state.fvMode;
+            const totalPages = state.fvTotalRows && data.per_page ? Math.ceil(state.fvTotalRows / data.per_page) : null;
+            if (el.fvMeta) el.fvMeta.textContent = totalPages ? `Page ${data.page} of ${totalPages}` : `Page ${data.page}`;
+            if (el.fvStatus) el.fvStatus.textContent = `Source: finviz.com (${state.fvMode}) page ${data.page}${state.fvSignal ? ` • ${state.fvSignal}` : ''}`;
+            if (el.fvTable) el.fvTable.innerHTML = renderScreener(data.rows || []);
+            if (el.fvPrev) el.fvPrev.disabled = state.fvPage <= 1;
+            if (el.fvNext) el.fvNext.disabled = totalPages ? state.fvPage >= totalPages : false;
+          } catch (e) {
+            if (el.fvStatus) el.fvStatus.textContent = `Error loading page ${state.fvPage}.`;
+          }
+        };
+        const handleSignal = () => {
+          state.fvSignal = (el.fvSignal && el.fvSignal.value) || '';
+          loadScreener(1);
+        };
+        if (el.dmRefresh) el.dmRefresh.addEventListener('click', loadDailyMovers);
+        if (el.fvPrev) el.fvPrev.addEventListener('click', () => { loadScreener(state.fvPage - 1); });
+        if (el.fvNext) el.fvNext.addEventListener('click', () => { loadScreener(state.fvPage + 1); });
+        if (el.fvSignal) el.fvSignal.addEventListener('change', handleSignal);
+        loadDailyMovers();
+        loadScreener(1);
+      })();
+    </script>
+    <script src="/static/app.js?v=dev"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g stroke="#374151" fill="none">
+    <polyline points="20,60 60,70 100,90 140,110 180,100 220,80 260,70" stroke="#6b7280" stroke-width="2"/>
+    <path d="M60,70 C110,140 170,140 220,80" stroke="#10b981" stroke-width="3" fill="none"/>
+    <polyline points="220,80 240,85 260,90 280,80" stroke="#10b981" stroke-width="3"/>
+    <line x1="0" y1="70" x2="320" y2="70" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <text x="8" y="64" font-size="10" fill="#111827">Rim / Breakout</text>
+  </g>
+</svg>

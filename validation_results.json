@@ -1,0 +1,960 @@
+{
+  "validation_report": {
+    "title": "YGH Dashboard Button Validation Report",
+    "base_url": "http://127.0.0.1:8000",
+    "environment": "WSL/Linux",
+    "timestamp": "2026-01-30T16:02:36.693144",
+    "duration_seconds": 11.98
+  },
+  "summary": {
+    "total_tests": 37,
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0,
+    "success_rate": "100.0%"
+  },
+  "tabs_tested": [
+    "Stock",
+    "Stats",
+    "Header",
+    "Agents",
+    "Stock Board",
+    "Utility",
+    "News",
+    "Main",
+    "Agent Run",
+    "FIN-C",
+    "Market",
+    "Top Stocks",
+    "API"
+  ],
+  "test_results": [
+    {
+      "tab": "Header",
+      "button": "Health Check",
+      "description": "Check server health status and uptime",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/api/health'",
+      "expected_response": "{\"status\": \"ok\", \"uptime_sec\": 1234, \"time\": \"...\", \"llm_provider\": \"mock\"}",
+      "actual_status": 200,
+      "actual_response": {
+        "status": "ok",
+        "uptime_sec": 991,
+        "time": "2026-01-30T21:02:24.716055Z",
+        "dev_no_cache": false,
+        "in_memory": true,
+        "llm_provider": "mock",
+        "llm_model": "gpt-4o-mini"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:24.716736"
+    },
+    {
+      "tab": "Header",
+      "button": "Apply LLM Settings",
+      "description": "Update LLM provider and model settings",
+      "method": "POST",
+      "endpoint": "/api/admin/llm",
+      "request_body": {
+        "provider": "mock",
+        "model": "gpt-4o-mini"
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/admin/llm' -H 'Content-Type: application/json' -d '{\"provider\": \"mock\", \"model\": \"gpt-4o-mini\"}'",
+      "expected_response": "{\"ok\": true, \"provider\": \"mock\", \"model\": \"gpt-4o-mini\"}",
+      "actual_status": 200,
+      "actual_response": {
+        "ok": true,
+        "provider": "mock",
+        "model": "gpt-4o-mini"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:24.721800"
+    },
+    {
+      "tab": "Header",
+      "button": "Get Weights",
+      "description": "Get ranking weights configuration",
+      "method": "GET",
+      "endpoint": "/api/admin/weights",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/api/admin/weights'",
+      "expected_response": "{\"weights\": {\"rank_score\": {\"trend\": 0.5, \"volume\": 0.3, \"momentum\": 0.2}}}",
+      "actual_status": 200,
+      "actual_response": {
+        "weights": {
+          "rank_score": {
+            "trend": 0.5,
+            "volume": 0.3,
+            "momentum": 0.2
+          }
+        }
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:24.725078"
+    },
+    {
+      "tab": "Main",
+      "button": "Search Button",
+      "description": "AI-powered web search with summarization",
+      "method": "POST",
+      "endpoint": "/api/search_v2",
+      "request_body": {
+        "query": "NVDA stock news",
+        "top_n": 3,
+        "summarize": true
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/search_v2' -H 'Content-Type: application/json' -d '{\"query\": \"NVDA stock news\", \"top_n\": 3, \"summarize\": true}'",
+      "expected_response": "{\"results\": [{\"title\": \"...\", \"url\": \"https://nasdaq.com/...\", \"snippet\": \"...\"}]}",
+      "actual_status": 200,
+      "actual_response": {
+        "query": "NVDA stock news",
+        "results": "<list with 3 items>",
+        "summaries": "Based on analysis of 3 sources about 'NVDA stock news': Nasdaq reports insights on NVDA stock news; Yahoo Finance reports insights on NVDA stock news; MarketWatch reports insights on NVDA stock news",
+        "suggestions": [
+          "What about NVDA stock news news",
+          "NVDA stock news investment thesis",
+          "NVDA stock news related tickers"
+        ]
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:24.730233"
+    },
+    {
+      "tab": "Main",
+      "button": "Search Results Check",
+      "description": "Verify search returns non-empty results array",
+      "method": "POST",
+      "endpoint": "/api/search_v2",
+      "request_body": {
+        "query": "best US stocks highest returns short term",
+        "top_n": 5,
+        "summarize": true
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/search_v2' -H 'Content-Type: application/json' -d '{\"query\": \"best US stocks highest returns short term\", \"top_n\": 5, \"summarize\": true}'",
+      "expected_response": "{\"results\": [{\"title\": \"...\", \"url\": \"...\", \"snippet\": \"...\"}], \"summaries\": \"...\", \"suggestions\": [...]}",
+      "actual_status": 200,
+      "actual_response": {
+        "query": "best US stocks highest returns short term",
+        "results": "<list with 5 items>",
+        "summaries": "Based on analysis of 5 sources about 'best US stocks highest returns short term': Nasdaq reports insights on best US stocks highest returns short term; Yahoo Finance reports insights on best US stocks highest returns short term; MarketWatch reports insights on best US stocks highest returns short term",
+        "suggestions": [
+          "What about best US stocks highest returns short term news",
+          "best US stocks highest returns short term investment thesis",
+          "best US stocks highest returns short term related tickers"
+        ]
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:24.732930"
+    },
+    {
+      "tab": "Main",
+      "button": "Search Summaries Check",
+      "description": "Verify search returns summaries when requested",
+      "method": "POST",
+      "endpoint": "/api/search_v2",
+      "request_body": {
+        "query": "AI semiconductor market outlook",
+        "top_n": 6,
+        "summarize": true
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/search_v2' -H 'Content-Type: application/json' -d '{\"query\": \"AI semiconductor market outlook\", \"top_n\": 6, \"summarize\": true}'",
+      "expected_response": "{\"results\": [...], \"summaries\": \"Summary of top results...\", \"suggestions\": [...]}",
+      "actual_status": 200,
+      "actual_response": {
+        "query": "AI semiconductor market outlook",
+        "results": "<list with 6 items>",
+        "summaries": "Based on analysis of 6 sources about 'AI semiconductor market outlook': Nasdaq reports insights on AI semiconductor market outlook; Yahoo Finance reports insights on AI semiconductor market outlook; MarketWatch reports insights on AI semiconductor market outlook",
+        "suggestions": [
+          "What about AI semiconductor market outlook news",
+          "AI semiconductor market outlook investment thesis",
+          "AI semiconductor market outlook related tickers"
+        ]
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:24.735413"
+    },
+    {
+      "tab": "Main",
+      "button": "Search Suggestions Check",
+      "description": "Verify search returns follow-up suggestions",
+      "method": "POST",
+      "endpoint": "/api/search_v2",
+      "request_body": {
+        "query": "momentum trading strategies",
+        "top_n": 5,
+        "summarize": true
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/search_v2' -H 'Content-Type: application/json' -d '{\"query\": \"momentum trading strategies\", \"top_n\": 5, \"summarize\": true}'",
+      "expected_response": "{\"results\": [...], \"summaries\": \"...\", \"suggestions\": [\"Related topic 1\", \"Related topic 2\"]}",
+      "actual_status": 200,
+      "actual_response": {
+        "query": "momentum trading strategies",
+        "results": "<list with 5 items>",
+        "summaries": "Based on analysis of 5 sources about 'momentum trading strategies': Nasdaq reports insights on momentum trading strategies; Yahoo Finance reports insights on momentum trading strategies; MarketWatch reports insights on momentum trading strategies",
+        "suggestions": [
+          "What about momentum trading strategies news",
+          "momentum trading strategies investment thesis",
+          "momentum trading strategies related tickers"
+        ]
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:24.737915"
+    },
+    {
+      "tab": "Main",
+      "button": "Search Result Fields",
+      "description": "Verify each result has title and url fields",
+      "method": "POST",
+      "endpoint": "/api/search_v2",
+      "request_body": {
+        "query": "stock market news today",
+        "top_n": 3,
+        "summarize": false
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/search_v2' -H 'Content-Type: application/json' -d '{\"query\": \"stock market news today\", \"top_n\": 3, \"summarize\": false}'",
+      "expected_response": "{\"results\": [{\"title\": \"Headline\", \"url\": \"https://...\", \"snippet\": \"...\"}]}",
+      "actual_status": 200,
+      "actual_response": {
+        "query": "stock market news today",
+        "results": "<list with 3 items>",
+        "summaries": null,
+        "suggestions": [
+          "What about stock market news today news",
+          "stock market news today investment thesis",
+          "stock market news today related tickers"
+        ]
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:24.741044"
+    },
+    {
+      "tab": "FIN-C",
+      "button": "Live Quote",
+      "description": "Get real-time stock quote from Yahoo Finance (or fallback when rate limited)",
+      "method": "POST",
+      "endpoint": "/api/stock/quote",
+      "request_body": {
+        "ticker": "NVDA"
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/stock/quote' -H 'Content-Type: application/json' -d '{\"ticker\": \"NVDA\"}'",
+      "expected_response": "{\"ticker\": \"NVDA\", \"current\": 142.50, \"details\": {...}, \"source\": \"yfinance|fallback\"}",
+      "actual_status": 200,
+      "actual_response": {
+        "ticker": "NVDA",
+        "currency": "USD",
+        "current": 142.5,
+        "details": "<dict with 19 items>",
+        "last_candle": null,
+        "source": "fallback"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:24.751189"
+    },
+    {
+      "tab": "FIN-C",
+      "button": "Update DB",
+      "description": "Update stock data in local database",
+      "method": "POST",
+      "endpoint": "/api/stock/db-upsert",
+      "request_body": {
+        "ticker": "AAPL"
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/stock/db-upsert' -H 'Content-Type: application/json' -d '{\"ticker\": \"AAPL\"}'",
+      "expected_response": "{\"ok\": true, \"ticker\": \"AAPL\", \"updated_at\": \"...\"}",
+      "actual_status": 200,
+      "actual_response": {
+        "ok": true,
+        "ticker": "AAPL",
+        "price": 205.78,
+        "change": 0.0,
+        "pct_change": 0.0,
+        "source": "fallback",
+        "updated_at": "2026-01-30T21:02:33.498755"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": true,
+      "timestamp": "2026-01-30T16:02:33.499658"
+    },
+    {
+      "tab": "FIN-C",
+      "button": "Forecast",
+      "description": "Generate price forecast with technical indicators",
+      "method": "POST",
+      "endpoint": "/api/stock/forecast",
+      "request_body": {
+        "ticker": "NVDA",
+        "period": "1mo",
+        "interval": "1d"
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/stock/forecast' -H 'Content-Type: application/json' -d '{\"ticker\": \"NVDA\", \"period\": \"1mo\", \"interval\": \"1d\"}'",
+      "expected_response": "{\"quote\": {...}, \"predictions\": {\"pred_high\": 145.2, \"pred_low\": 140.1, \"rsi14\": 55.2}}",
+      "actual_status": 200,
+      "actual_response": {
+        "quote": "<dict with 6 items>",
+        "predictions": "<dict with 12 items>",
+        "sources": [
+          "yfinance",
+          "indicators"
+        ],
+        "note": null
+      },
+      "passed": true,
+      "errors": [],
+      "optional": true,
+      "timestamp": "2026-01-30T16:02:33.654628"
+    },
+    {
+      "tab": "FIN-C",
+      "button": "Scan to Setups",
+      "description": "Analyze ticker for trading setups (Breakout, Pullback, Reversal)",
+      "method": "POST",
+      "endpoint": "/api/scan-to-setups",
+      "request_body": {
+        "ticker": "AAPL",
+        "interval": "1d"
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/scan-to-setups' -H 'Content-Type: application/json' -d '{\"ticker\": \"AAPL\", \"interval\": \"1d\"}'",
+      "expected_response": "{\"ticker\": \"AAPL\", \"interval\": \"1d\", \"setups\": [{\"name\": \"Breakout\", \"score\": 0.72}]}",
+      "actual_status": 200,
+      "actual_response": {
+        "ticker": "AAPL",
+        "interval": "1d",
+        "setups": [
+          {
+            "name": "Breakout",
+            "score": 0.72
+          },
+          {
+            "name": "Pullback",
+            "score": 0.64
+          },
+          {
+            "name": "Reversal",
+            "score": 0.58
+          }
+        ]
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:33.657946"
+    },
+    {
+      "tab": "FIN-C",
+      "button": "Get Levels",
+      "description": "Calculate support/resistance levels",
+      "method": "POST",
+      "endpoint": "/api/levels",
+      "request_body": {
+        "ticker": "TSLA",
+        "interval": "1h"
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/levels' -H 'Content-Type: application/json' -d '{\"ticker\": \"TSLA\", \"interval\": \"1h\"}'",
+      "expected_response": "{\"ticker\": \"TSLA\", \"interval\": \"1h\", \"levels\": [100.8, 101.6, 102.4, 103.2, 104.0]}",
+      "actual_status": 200,
+      "actual_response": {
+        "ticker": "TSLA",
+        "interval": "1h",
+        "period": "1mo",
+        "levels": [
+          414.62,
+          425.5475,
+          436.475,
+          447.4025,
+          458.33
+        ],
+        "last_close": 430.436,
+        "high": 458.33,
+        "low": 414.62,
+        "source": "live",
+        "note": null
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:33.805378"
+    },
+    {
+      "tab": "FIN-C",
+      "button": "Top 10 Refresh",
+      "description": "Get top bullish and bearish stocks by % change",
+      "method": "GET",
+      "endpoint": "/api/stock/top10?limit=5",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/api/stock/top10?limit=5'",
+      "expected_response": "{\"limit\": 5, \"bullish\": [...], \"bearish\": [...], \"generated_at\": \"...\"}",
+      "actual_status": 200,
+      "actual_response": {
+        "limit": 5,
+        "bullish": "<list with 5 items>",
+        "bearish": "<list with 5 items>",
+        "generated_at": "2026-01-30T21:02:33.809331Z",
+        "cache_age_sec": 0,
+        "cache_ttl_sec": 60,
+        "price_filter": null
+      },
+      "passed": true,
+      "errors": [],
+      "optional": true,
+      "timestamp": "2026-01-30T16:02:34.545122"
+    },
+    {
+      "tab": "FIN-C",
+      "button": "News Sub-tab",
+      "description": "Get ticker-specific news from Yahoo Finance",
+      "method": "GET",
+      "endpoint": "/api/news?ticker=NVDA&top_n=5",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/api/news?ticker=NVDA&top_n=5'",
+      "expected_response": "{\"ticker\": \"NVDA\", \"items\": [{\"title\": \"...\", \"url\": \"...\", \"publisher\": \"...\"}]}",
+      "actual_status": 200,
+      "actual_response": {
+        "ticker": "NVDA",
+        "items": "<list with 3 items>"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": true,
+      "timestamp": "2026-01-30T16:02:34.763603"
+    },
+    {
+      "tab": "FIN-C",
+      "button": "History (Chart)",
+      "description": "Get historical OHLCV candle data for charting",
+      "method": "POST",
+      "endpoint": "/api/stock/history",
+      "request_body": {
+        "ticker": "NVDA",
+        "period": "5d",
+        "interval": "1h"
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/stock/history' -H 'Content-Type: application/json' -d '{\"ticker\": \"NVDA\", \"period\": \"5d\", \"interval\": \"1h\"}'",
+      "expected_response": "{\"ticker\": \"NVDA\", \"period\": \"5d\", \"interval\": \"1h\", \"candles\": [...]}",
+      "actual_status": 200,
+      "actual_response": {
+        "ticker": "NVDA",
+        "period": "5d",
+        "interval": "60m",
+        "requested_period": "5d",
+        "requested_interval": "1h",
+        "note": "interval:1h->60m",
+        "source": "live",
+        "candles": "<list with 35 items>"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": true,
+      "timestamp": "2026-01-30T16:02:35.108058"
+    },
+    {
+      "tab": "Top Stocks",
+      "button": "Refresh",
+      "description": "Refresh top 10 bullish and bearish stocks",
+      "method": "GET",
+      "endpoint": "/api/stock/top10?limit=10",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/api/stock/top10?limit=10'",
+      "expected_response": "{\"limit\": 10, \"bullish\": [...], \"bearish\": [...]}",
+      "actual_status": 200,
+      "actual_response": {
+        "limit": 10,
+        "bullish": "<list with 10 items>",
+        "bearish": "<list with 10 items>",
+        "generated_at": "2026-01-30T21:02:33.809331Z",
+        "cache_age_sec": 1,
+        "cache_ttl_sec": 60,
+        "price_filter": null
+      },
+      "passed": true,
+      "errors": [],
+      "optional": true,
+      "timestamp": "2026-01-30T16:02:35.112586"
+    },
+    {
+      "tab": "News",
+      "button": "Search Button",
+      "description": "Search for news and web content",
+      "method": "POST",
+      "endpoint": "/api/search_v2",
+      "request_body": {
+        "query": "AI chips momentum",
+        "top_n": 5
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/search_v2' -H 'Content-Type: application/json' -d '{\"query\": \"AI chips momentum\", \"top_n\": 5}'",
+      "expected_response": "{\"results\": [{\"title\": \"...\", \"url\": \"...\", \"snippet\": \"...\"}]}",
+      "actual_status": 200,
+      "actual_response": {
+        "query": "AI chips momentum",
+        "results": "<list with 5 items>",
+        "summaries": null,
+        "suggestions": [
+          "What about AI chips momentum news",
+          "AI chips momentum investment thesis",
+          "AI chips momentum related tickers"
+        ]
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:35.116043"
+    },
+    {
+      "tab": "News",
+      "button": "Discover Stocks",
+      "description": "Discover stock tickers from news query",
+      "method": "POST",
+      "endpoint": "/api/discover-stocks",
+      "request_body": {
+        "query": "semiconductor rally",
+        "top_n": 3
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/discover-stocks' -H 'Content-Type: application/json' -d '{\"query\": \"semiconductor rally\", \"top_n\": 3}'",
+      "expected_response": "{\"tickers\": [\"NVDA\", \"AMD\", \"INTC\"], \"sources\": [...]}",
+      "actual_status": 200,
+      "actual_response": {
+        "query": "semiconductor rally",
+        "use_intraday": false,
+        "top_n": 3,
+        "tickers": [
+          "AAPL",
+          "AVGO",
+          "TSLA"
+        ],
+        "sources": "<list with 3 items>"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:35.719114"
+    },
+    {
+      "tab": "Market",
+      "button": "Refresh Now",
+      "description": "Get cached NASDAQ market activity data",
+      "method": "GET",
+      "endpoint": "/api/market/nasdaq/latest",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/api/market/nasdaq/latest'",
+      "expected_response": "{\"timestamp\": 1234567890, \"summary\": {\"most_active\": [...], \"gainers\": [...], \"losers\": [...]}}",
+      "actual_status": 200,
+      "actual_response": {
+        "timestamp": 1769806955,
+        "summary": "<dict with 5 items>"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:35.723274"
+    },
+    {
+      "tab": "Market",
+      "button": "Force Refresh",
+      "description": "Force refresh NASDAQ market activity (bypasses cache)",
+      "method": "GET",
+      "endpoint": "/api/market/nasdaq/activity",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/api/market/nasdaq/activity'",
+      "expected_response": "{\"most_active\": [...], \"gainers\": [...], \"losers\": [...], \"retail_top5\": [...]}",
+      "actual_status": 200,
+      "actual_response": {
+        "timestamp": 1769806955,
+        "summary": "<dict with 5 items>"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": true,
+      "timestamp": "2026-01-30T16:02:36.347714"
+    },
+    {
+      "tab": "Stock",
+      "button": "Latest",
+      "description": "Get mock/deterministic stock quote",
+      "method": "GET",
+      "endpoint": "/api/stock/latest?ticker=AAPL",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/api/stock/latest?ticker=AAPL'",
+      "expected_response": "{\"ticker\": \"AAPL\", \"price\": 205.78, \"change\": -0.5}",
+      "actual_status": 200,
+      "actual_response": {
+        "ticker": "AAPL",
+        "price": 205.78,
+        "change": -0.5
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:36.350767"
+    },
+    {
+      "tab": "Stock",
+      "button": "Synthetic",
+      "description": "Get synthetic price series for testing",
+      "method": "GET",
+      "endpoint": "/api/stock/synthetic?ticker=QBTS",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/api/stock/synthetic?ticker=QBTS'",
+      "expected_response": "{\"ticker\": \"QBTS\", \"series\": [{\"t\": 0, \"p\": 101.4}, {\"t\": 1, \"p\": 101.65}, ...]}",
+      "actual_status": 200,
+      "actual_response": {
+        "ticker": "QBTS",
+        "series": "<list with 60 items>"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:36.354071"
+    },
+    {
+      "tab": "Agents",
+      "button": "Create Agent",
+      "description": "Create a new AI agent with name and description",
+      "method": "POST",
+      "endpoint": "/api/agents",
+      "request_body": {
+        "name": "ValidationBot_1769806956",
+        "description": "Validation test agent"
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/agents' -H 'Content-Type: application/json' -d '{\"name\": \"ValidationBot_1769806956\", \"description\": \"...\"}'",
+      "expected_response": "{\"ok\": true, \"agent\": {\"id\": \"...\", \"name\": \"...\", \"description\": \"...\"}}",
+      "actual_status": 200,
+      "actual_response": {
+        "ok": true,
+        "agent": {
+          "id": "f2434e860a7f4c4bb8c25fbfe4e84619",
+          "name": "ValidationBot_1769806956",
+          "description": "Validation test agent",
+          "created_at": "2026-01-30T21:02:36.444003"
+        }
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:36.453063"
+    },
+    {
+      "tab": "Agents",
+      "button": "List Agents",
+      "description": "List all created agents",
+      "method": "GET",
+      "endpoint": "/api/agents",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/api/agents'",
+      "expected_response": "{\"agents\": [{\"id\": \"...\", \"name\": \"...\", \"description\": \"...\"}]}",
+      "actual_status": 200,
+      "actual_response": {
+        "agents": "<list with 31 items>"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:36.479232"
+    },
+    {
+      "tab": "Agents",
+      "button": "Learn Topic",
+      "description": "Teach agent a topic from web sources",
+      "method": "POST",
+      "endpoint": "/api/agents/f2434e860a7f4c4bb8c25fbfe4e84619/learn",
+      "request_body": {
+        "topic": "Edge AI chips",
+        "max_sources": 3
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/agents/f2434e860a7f4c4bb8c25fbfe4e84619/learn' -H 'Content-Type: application/json' -d '{\"topic\": \"Edge AI chips\", \"max_sources\": 3}'",
+      "expected_response": "{\"ok\": true, \"entries_added\": 3}",
+      "actual_status": 200,
+      "actual_response": {
+        "ok": true,
+        "entries_added": 3,
+        "topic": "Edge AI chips"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": true,
+      "timestamp": "2026-01-30T16:02:36.509015"
+    },
+    {
+      "tab": "Agents",
+      "button": "Save Settings",
+      "description": "Save agent-specific LLM settings",
+      "method": "POST",
+      "endpoint": "/api/agents/f2434e860a7f4c4bb8c25fbfe4e84619/settings",
+      "request_body": {
+        "provider": "mock",
+        "model": "gpt-4o-mini"
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/agents/f2434e860a7f4c4bb8c25fbfe4e84619/settings' -H 'Content-Type: application/json' -d '{\"provider\": \"mock\", \"model\": \"gpt-4o-mini\"}'",
+      "expected_response": "{\"ok\": true}",
+      "actual_status": 200,
+      "actual_response": {
+        "ok": true,
+        "agent_id": "f2434e860a7f4c4bb8c25fbfe4e84619",
+        "provider": "mock",
+        "model": "gpt-4o-mini"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": true,
+      "timestamp": "2026-01-30T16:02:36.537861"
+    },
+    {
+      "tab": "Agents",
+      "button": "Run Modular Agent",
+      "description": "Run modular AI agent pipeline (perception -> reasoning -> planning -> execution)",
+      "method": "POST",
+      "endpoint": "/api/ai-agent/run",
+      "request_body": {
+        "goal": "Summarize AI chip market",
+        "context": {},
+        "preferences": {}
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/ai-agent/run' -H 'Content-Type: application/json' -d '{\"goal\": \"Summarize AI chip market\", \"context\": {}, \"preferences\": {}}'",
+      "expected_response": "{\"goal\": \"...\", \"result\": \"...\", \"steps\": [...]}",
+      "actual_status": 200,
+      "actual_response": {
+        "goal": "Summarize AI chip market",
+        "result": "Analysis of 'Summarize AI chip market': Based on 3 web sources. Key insights: Analysis about Summarize AI chip market from Nasdaq. Analysis about Summarize AI chip market from Yahoo Finance. Analysis about Summarize AI chip market from MarketWatch.",
+        "steps": "<list with 3 items>",
+        "perception": "<dict with 2 items>",
+        "reasoning": {
+          "goal_type": "general",
+          "complexity": "medium",
+          "requires_data": true
+        },
+        "context": {},
+        "preferences": {},
+        "timestamp": "2026-01-30T21:02:36.541092"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": true,
+      "timestamp": "2026-01-30T16:02:36.542062"
+    },
+    {
+      "tab": "Agent Run",
+      "button": "Ask Agent",
+      "description": "Query agent's knowledge base with RAG",
+      "method": "POST",
+      "endpoint": "/api/agents/f2434e860a7f4c4bb8c25fbfe4e84619/run",
+      "request_body": {
+        "query": "What are key trends?",
+        "top_n": 3
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/agents/f2434e860a7f4c4bb8c25fbfe4e84619/run' -H 'Content-Type: application/json' -d '{\"query\": \"What are key trends?\", \"top_n\": 3}'",
+      "expected_response": "{\"query\": \"...\", \"answer\": \"...\", \"sources\": [...]}",
+      "actual_status": 200,
+      "actual_response": {
+        "query": "What are key trends?",
+        "answer": "Analysis about Edge AI chips from Nasdaq.\n\nAnalysis about Edge AI chips from Yahoo Finance.\n\nAnalysis about Edge AI chips from MarketWatch.",
+        "sources": "<list with 3 items>"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": true,
+      "timestamp": "2026-01-30T16:02:36.551674"
+    },
+    {
+      "tab": "Agent Run",
+      "button": "Run Modular Agent",
+      "description": "Run end-to-end modular agent",
+      "method": "POST",
+      "endpoint": "/api/ai-agent/run",
+      "request_body": {
+        "goal": "Analyze QBTS opportunities",
+        "context": {},
+        "preferences": {}
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/ai-agent/run' -H 'Content-Type: application/json' -d '{\"goal\": \"Analyze QBTS opportunities\", \"context\": {}, \"preferences\": {}}'",
+      "expected_response": "{\"goal\": \"...\", \"result\": \"...\", \"steps\": [...]}",
+      "actual_status": 200,
+      "actual_response": {
+        "goal": "Analyze QBTS opportunities",
+        "result": "Analysis of 'Analyze QBTS opportunities': Based on 3 web sources. Key insights: Analysis about Analyze QBTS opportunities from Nasdaq. Analysis about Analyze QBTS opportunities from Yahoo Finance. Analysis about Analyze QBTS opportunities from MarketWatch.",
+        "steps": "<list with 3 items>",
+        "perception": "<dict with 2 items>",
+        "reasoning": {
+          "goal_type": "analysis",
+          "complexity": "medium",
+          "requires_data": true
+        },
+        "context": {},
+        "preferences": {},
+        "timestamp": "2026-01-30T21:02:36.553991"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": true,
+      "timestamp": "2026-01-30T16:02:36.555094"
+    },
+    {
+      "tab": "API",
+      "button": "Refresh (OpenAPI)",
+      "description": "Fetch OpenAPI specification for introspection",
+      "method": "GET",
+      "endpoint": "/openapi.json",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/openapi.json'",
+      "expected_response": "{\"openapi\": \"3.1.0\", \"paths\": {\"/api/health\": {...}, ...}}",
+      "actual_status": 200,
+      "actual_response": {
+        "openapi": "3.1.0",
+        "info": {
+          "title": "FastAPI",
+          "version": "0.1.0"
+        },
+        "paths": "<dict with 54 items>",
+        "components": "<dict with 1 items>"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:36.581080"
+    },
+    {
+      "tab": "API",
+      "button": "Search (Web)",
+      "description": "Web search from API explorer tab",
+      "method": "POST",
+      "endpoint": "/api/search_v2",
+      "request_body": {
+        "query": "Nasdaq market activity",
+        "top_n": 6
+      },
+      "example_curl": "curl -s -X POST 'http://127.0.0.1:8000/api/search_v2' -H 'Content-Type: application/json' -d '{\"query\": \"Nasdaq market activity\", \"top_n\": 6}'",
+      "expected_response": "{\"results\": [{\"title\": \"...\", \"url\": \"...\", \"snippet\": \"...\"}]}",
+      "actual_status": 200,
+      "actual_response": {
+        "query": "Nasdaq market activity",
+        "results": "<list with 6 items>",
+        "summaries": null,
+        "suggestions": [
+          "What about Nasdaq market activity news",
+          "Nasdaq market activity investment thesis",
+          "Nasdaq market activity related tickers"
+        ]
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:36.584566"
+    },
+    {
+      "tab": "Stats",
+      "button": "Stock List",
+      "description": "Get list of tracked stocks with predictions",
+      "method": "GET",
+      "endpoint": "/api/stock/list",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/api/stock/list'",
+      "expected_response": "{\"items\": [{\"ticker\": \"...\", \"pred_high\": ..., \"rsi14\": ...}], \"training\": false}",
+      "actual_status": 200,
+      "actual_response": {
+        "items": "<list with 2 items>",
+        "training": false,
+        "progress": {
+          "total": 0,
+          "done": 0,
+          "percent": 0
+        }
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:36.616447"
+    },
+    {
+      "tab": "Stock Board",
+      "button": "Load Board",
+      "description": "Load stock board with tracked tickers",
+      "method": "GET",
+      "endpoint": "/api/stock/list",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/api/stock/list'",
+      "expected_response": "{\"items\": [...], \"training\": false, \"progress\": {...}}",
+      "actual_status": 200,
+      "actual_response": {
+        "items": "<list with 2 items>",
+        "training": false,
+        "progress": {
+          "total": 0,
+          "done": 0,
+          "percent": 0
+        }
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:36.631120"
+    },
+    {
+      "tab": "Utility",
+      "button": "Root Page",
+      "description": "Serve root index.html page",
+      "method": "GET",
+      "endpoint": "/",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/'",
+      "expected_response": "<html>...</html>",
+      "actual_status": 200,
+      "actual_response": "<!doctype html>\r\n<html lang=\"en\">\r\n    <head>\r\n        <meta charset=\"utf-8\" />\r\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\r\n        <title>YGH</title>\r\n        <link rel=\"stylesheet\" href=\"/static/styles.css\" />\r\n        <style>\r\n            .spinner { display:none; width:14px; height:14px; border:2px solid var(--border); border-top-color: var(--accent); border-radius:50%; animation: spin 0.8s linear infinite; vertical-align: middle; margin-left:8px; }\r\n     ...",
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:36.679009"
+    },
+    {
+      "tab": "Utility",
+      "button": "List Pages",
+      "description": "List all available static HTML pages",
+      "method": "GET",
+      "endpoint": "/pages",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/pages'",
+      "expected_response": "{\"pages\": [\"about.html\", \"agents.html\", \"api.html\", ...]}",
+      "actual_status": 200,
+      "actual_response": {
+        "pages": "<list with 19 items>"
+      },
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:36.686408"
+    },
+    {
+      "tab": "Utility",
+      "button": "Browse Pages",
+      "description": "HTML page with links to all static pages",
+      "method": "GET",
+      "endpoint": "/browse",
+      "request_body": null,
+      "example_curl": "curl -s 'http://127.0.0.1:8000/browse'",
+      "expected_response": "<html>...</html>",
+      "actual_status": 200,
+      "actual_response": "\n    <html><head><title>Static Pages</title></head>\n    <body>\n    <h2>Static Pages</h2>\n    <ul>\n    <li><a href='/static/about.html'>about.html</a></li>\n<li><a href='/static/agent-run.html'>agent-run.html</a></li>\n<li><a href='/static/agents.html'>agents.html</a></li>\n<li><a href='/static/api.html'>api.html</a></li>\n<li><a href='/static/chart.html'>chart.html</a></li>\n<li><a href='/static/demo.html'>demo.html</a></li>\n<li><a href='/static/docs.html'>docs.html</a></li>\n<li><a href='/static/fin....",
+      "passed": true,
+      "errors": [],
+      "optional": false,
+      "timestamp": "2026-01-30T16:02:36.693030"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "intro-ai-trading",
+    "title": "Intro to AI + Trading",
+    "summary": "Key concepts: signal, feature, model, backtest, risk.",
+    "links": [
+      { "title": "Feature Engineering", "url": "https://en.wikipedia.org/wiki/Feature_engineering" },
+      { "title": "Backtesting", "url": "https://en.wikipedia.org/wiki/Backtesting" }
+    ]
+  },
+  {
+    "id": "market-microstructure",
+    "title": "Market Microstructure",
+    "summary": "Spreads, depth, impact, order flow, liquidity patterns.",
+    "links": [
+      { "title": "Microstructure", "url": "https://en.wikipedia.org/wiki/Market_microstructure" }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g stroke="#111827" fill="none">
+    <text x="10" y="18" font-size="12" fill="#374151">VWAP Bands</text>
+    <polyline points="20,140 60,120 100,110 140,100 180,90 220,85 260,80 300,76 340,74" stroke="#3b82f6" stroke-dasharray="5 3"/>
+    <polyline points="20,130 60,115 100,105 140,96 180,88 220,83 260,78 300,74 340,72" stroke="#9ca3af"/>
+    <polyline points="20,150 60,125 100,115 140,104 180,92 220,87 260,82 300,78 340,76" stroke="#9ca3af"/>
+    <text x="24" y="126" font-size="10" fill="#1d4ed8">VWAP</text>
+    <text x="24" y="112" font-size="10" fill="#374151">Bands (±1σ, ±2σ)</text>
+  </g>
+</svg>

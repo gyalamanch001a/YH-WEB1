@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YGH • About</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="light" data-page-mode="static" data-active-tab="about">
+    <div id="global-progress" class="progress top-progress" style="display:none;"><div class="bar"></div></div>
+    <script>
+      (function(){
+        const m = localStorage.getItem('theme_mode') || 'light';
+        document.documentElement.dataset.theme = m;
+        document.body.className = m;
+      })();
+    </script>
+    <header class="topbar">
+      <div class="brand">YGH</div>
+      <nav class="menu">
+        <a class="menu-item" data-tab="main" href="/">Main</a>
+        <a class="menu-item" data-tab="fin" href="/static/fin.html">FIN-C</a>
+        <a class="menu-item" data-tab="news" href="/static/news.html">News Search</a>
+        <a class="menu-item" data-tab="learning" href="/static/learning.html">Learning</a>
+        <a class="menu-item" data-tab="docs" href="/static/docs.html">Docs</a>
+        <a class="menu-item active" data-tab="about" href="/static/about.html">About</a>
+        <span style="flex:1"></span>
+        <button id="theme-toggle" class="menu-item" data-tab="_none" title="Toggle dark mode">🌓</button>
+        <a class="menu-item" data-tab="agents" href="/static/agents.html">Agents</a>
+        <a class="menu-item" data-tab="agent-run" href="/static/agent-run.html">Agent Run</a>
+        <a class="menu-item" data-tab="stats" href="/static/stats.html">Stats</a>
+        <a class="menu-item" data-tab="stock" href="/static/stock.html">Stock</a>
+        <a class="menu-item" data-tab="api" href="/static/api.html">API</a>
+      </nav>
+      <div class="health">
+        <span id="llm-badge" class="badge" title="LLM provider and model">LLM: …</span>
+        <span id="stock-mode-pill" class="badge subtle" title="Current stock data mode">Stock mode: …</span>
+        <span id="health">Checking…</span>
+        <div class="llm-switch">
+          <label for="llm-provider" class="sr-only">Provider</label>
+          <select id="llm-provider" title="LLM provider">
+            <option value="mock">Mock</option>
+            <option value="openai">OpenAI</option>
+          </select>
+          <input id="llm-model" placeholder="gpt-4o-mini" title="Model (OpenAI)" />
+          <button id="llm-apply" title="Apply LLM settings">Apply</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="tab-about" class="tab active">
+        <h2>About YGH</h2>
+        <div class="card">
+          <p><strong>YGH</strong> is a unified research and trading assistance dashboard combining AI search, financial scanning, technical pattern learning, autonomous agents, and documentation tools. It aims to provide quick, citation-aware insights while keeping data lineage transparent.</p>
+        </div>
+        <div class="card">
+          <h3>Tab Overview</h3>
+          <ul>
+            <li><strong>Main</strong>: General AI search (Perplexity-style). Enter a query to get an answer with cited sources and follow-up suggestions.</li>
+            <li><strong>FIN-C</strong>: Scanner and setup generator for equities. Two forms: quick scan (volume / breakout focus) and setups (risk/reward plan levels).</li>
+            <li><strong>News Search</strong>: Discover tickers from recent news by thematic query; returns candidate symbols with basic technical metrics.</li>
+            <li><strong>Learning</strong>: Visual pattern library (candlestick & chart patterns) with quick SVG examples and filtering by bias/structure.</li>
+            <li><strong>Docs</strong>: Backend weights editor (learning-to-rank parameters) and API reference / environment toggles.</li>
+            <li><strong>Agents</strong>: Create research agents and teach them topics. Each learning action fetches sources, summarizes, and stores knowledge entries.</li>
+            <li><strong>Agent Run</strong>: Ask an agent a question. The system performs semantic retrieval (token overlap), ranks knowledge, and produces an answer with citations.</li>
+            <li><strong>About</strong>: This explanation page.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Starting & Stopping the Application</h3>
+          <ol>
+            <li><strong>Install dependencies</strong>: Ensure Python 3.11+ and run <code>pip install -r backend/requirements.txt</code> (a virtual environment is recommended).</li>
+            <li><strong>Set environment variables</strong> (optional): e.g. <code>OPENAI_API_KEY</code>, <code>BING_API_KEY</code>, any scanner toggles (see Docs tab).</li>
+            <li><strong>Run server</strong>: <code>uvicorn backend.server:app --reload</code> (or use the provided launch task).</li>
+            <li><strong>Open UI</strong>: Navigate to <code>http://127.0.0.1:8000/</code> in a browser (FastAPI serves static assets).</li>
+            <li><strong>Stop server</strong>: Press <kbd>Ctrl+C</kbd> in the terminal running Uvicorn.</li>
+          </ol>
+          <p>For production: use a process manager (e.g. <code>gunicorn -k uvicorn.workers.UvicornWorker</code>) behind a reverse proxy (Nginx/Caddy) and configure HTTPS plus caching where appropriate.</p>
+          <div class="row actions" style="gap:8px;flex-wrap:wrap;">
+            <button data-copy="pip install -r backend/requirements.txt">Copy: Install</button>
+            <button data-copy="uvicorn backend.server:app --reload">Copy: Run Dev</button>
+            <button data-copy="gunicorn -k uvicorn.workers.UvicornWorker backend.server:app">Copy: Run Prod</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Agent Retrieval & Citations</h3>
+          <p>When querying an agent, knowledge entries are tokenized; a simple Jaccard similarity ranks entries. The top K entries form the context. Citations list unique source URLs drawn from those entries.</p>
+          <p>Future improvements could include embedding-based semantic vectors, decay-weighted recency, and relevance feedback loops.</p>
+        </div>
+        <div class="card">
+          <h3>Further Reading</h3>
+          <ul>
+            <li><a href="https://fastapi.tiangolo.com/" target="_blank">FastAPI Documentation</a></li>
+            <li><a href="https://docs.pydantic.dev/latest/" target="_blank">Pydantic Models</a></li>
+            <li><a href="https://www.uvicorn.org/" target="_blank">Uvicorn ASGI Server</a></li>
+          </ul>
+          <p>See the project <code>README.md</code> for endpoint details, environment variables, and roadmap.</p>
+        </div>
+        <div class="card">
+          <h3>Data & Privacy</h3>
+          <p>Unless configured with a database (<code>MONGO_URL</code>), agents and searches are held in-memory and reset on restart. Do not store sensitive data without enabling secure persistence.</p>
+        </div>
+      </section>
+    </main>
+
+  <script src="/static/app.js?v=dev"></script>
+  </body>
+</html>

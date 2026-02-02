@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YGH • API Explorer</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="light" data-page-mode="static" data-active-tab="api">
+    <div id="global-progress" class="progress top-progress" style="display:none;"><div class="bar"></div></div>
+    <script>
+      (function(){
+        const m = localStorage.getItem('theme_mode') || 'light';
+        document.documentElement.dataset.theme = m;
+        document.body.className = m;
+      })();
+    </script>
+    <header class="topbar">
+      <div class="brand">YGH</div>
+      <nav class="menu">
+        <a class="menu-item" data-tab="main" href="/">Main</a>
+        <a class="menu-item" data-tab="fin" href="/static/fin.html">FIN-C</a>
+        <a class="menu-item" data-tab="news" href="/static/news.html">News Search</a>
+        <a class="menu-item" data-tab="learning" href="/static/learning.html">Learning</a>
+        <a class="menu-item" data-tab="docs" href="/static/docs.html">Docs</a>
+        <a class="menu-item" data-tab="about" href="/static/about.html">About</a>
+        <span style="flex:1"></span>
+        <button id="theme-toggle" class="menu-item" data-tab="_none" title="Toggle dark mode">🌓</button>
+        <a class="menu-item" data-tab="agents" href="/static/agents.html">Agents</a>
+        <a class="menu-item" data-tab="agent-run" href="/static/agent-run.html">Agent Run</a>
+        <a class="menu-item" data-tab="stats" href="/static/stats.html">Stats</a>
+        <a class="menu-item" data-tab="trading-agent" href="/static/trading-agent.html">Trading Agent</a>
+        <a class="menu-item" data-tab="self-learning" href="/static/trading-agent-self-learning.html">Self-Learning</a>
+        <a class="menu-item" data-tab="stock" href="/static/stock.html">Stock</a>
+        <a class="menu-item" data-tab="tickers" href="/static/tickers.html">Tickers</a>
+        <a class="menu-item active" data-tab="api" href="/static/api.html">API</a>
+      </nav>
+      <div class="health">
+        <span id="llm-badge" class="badge" title="LLM provider and model">LLM: …</span>
+        <span id="stock-mode-pill" class="badge subtle" title="Current API target">API: …</span>
+        <span id="health">Checking…</span>
+        <div class="llm-switch">
+          <label for="llm-provider" class="sr-only">Provider</label>
+          <select id="llm-provider" title="LLM provider">
+            <option value="mock">Mock</option>
+            <option value="openai">OpenAI</option>
+          </select>
+          <input id="llm-model" placeholder="gpt-4o-mini" title="Model (OpenAI)" />
+          <button id="llm-apply" title="Apply LLM settings">Apply</button>
+        </div>
+        <div class="api-switch">
+          <label for="api-target" class="sr-only">API Target</label>
+          <select id="api-target" title="API target">
+            <option value="">same-origin</option>
+            <option value="http://127.0.0.1:8000">127.0.0.1:8000</option>
+            <option value="http://127.0.0.1:8001">127.0.0.1:8001</option>
+          </select>
+          <button id="api-apply" title="Apply API target">Apply</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="tab-api" class="tab active">
+        <h2>API Reference (Live Introspection)</h2>
+        <div class="card">
+          <p>This tab fetches the backend's live <code>/openapi.json</code> and renders an endpoint index. Click a route to expand method, path, summary, and first-line schema field info (when available).</p>
+          <div class="row" style="gap:8px;flex-wrap:wrap;">
+            <button id="api-refresh" type="button">Refresh</button>
+            <label style="flex:1;max-width:320px;">
+              Filter
+              <input id="api-filter" placeholder="/api/stock or search" />
+            </label>
+          </div>
+        </div>
+        <div class="card table-wrap" id="api-endpoints">Loading…</div>
+
+        <h2 style="margin-top:18px;">Web Search (Sources)</h2>
+        <div class="card">
+          <div class="row" style="gap:8px;flex-wrap:wrap;">
+            <label style="flex:2;min-width:240px;">
+              Query
+              <input id="search-query" placeholder="Nasdaq market activity" />
+            </label>
+            <label style="flex:1;min-width:120px;">
+              Top N
+              <input id="search-topn" type="number" min="1" max="10" value="6" />
+            </label>
+            <button id="search-run" type="button">Search</button>
+          </div>
+          <div id="search-results" style="margin-top:12px;">
+            <div class="meta">Run a query to see sources and URLs (e.g., https://www.nasdaq.com/).</div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:18px;">New Self-Learning Endpoints</h2>
+        <div class="card">
+          <ul class="list">
+            <li>POST /api/learning/ingest — enqueue web/PDF/transcript sources for the self-learning agent.</li>
+            <li>GET /api/learning/status — supervisor status, queue length, last task/error.</li>
+            <li>POST /api/learning/shutdown and /resume — pause or resume workers.</li>
+            <li>POST /api/learning/snapshot, GET /api/learning/snapshots, POST /api/learning/revert — manage snapshots/timeline.</li>
+            <li>GET /api/learning/knowledge — page recent knowledge entries (self-learning agent).</li>
+          </ul>
+          <div class="meta">These routes also appear in the live OpenAPI index above; listed here for quick reference without removing prior docs.</div>
+        </div>
+      </section>
+    </main>
+
+  <script src="/static/app.js?v=dev"></script>
+  </body>
+</html>

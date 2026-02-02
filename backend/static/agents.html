@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YGH • Agents</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="light" data-page-mode="static" data-active-tab="agents">
+    <div id="global-progress" class="progress top-progress" style="display:none;"><div class="bar"></div></div>
+    <script>
+      (function(){
+        const m = localStorage.getItem('theme_mode') || 'light';
+        document.documentElement.dataset.theme = m;
+        document.body.className = m;
+      })();
+    </script>
+    <header class="topbar">
+      <div class="brand">YGH</div>
+      <nav class="menu">
+        <a class="menu-item" data-tab="main" href="/">Main</a>
+        <a class="menu-item" data-tab="fin" href="/static/fin.html">FIN-C</a>
+        <a class="menu-item" data-tab="news" href="/static/news.html">News Search</a>
+        <a class="menu-item" data-tab="learning" href="/static/learning.html">Learning</a>
+        <a class="menu-item" data-tab="docs" href="/static/docs.html">Docs</a>
+        <a class="menu-item" data-tab="about" href="/static/about.html">About</a>
+        <span style="flex:1"></span>
+        <button id="theme-toggle" class="menu-item" data-tab="_none" title="Toggle dark mode">🌓</button>
+        <a class="menu-item active" data-tab="agents" href="/static/agents.html">Agents</a>
+        <a class="menu-item" data-tab="agent-run" href="/static/agent-run.html">Agent Run</a>
+        <a class="menu-item" data-tab="stats" href="/static/stats.html">Stats</a>
+        <a class="menu-item" data-tab="stock" href="/static/stock.html">Stock</a>
+        <a class="menu-item" data-tab="api" href="/static/api.html">API</a>
+      </nav>
+      <div class="health">
+        <span id="llm-badge" class="badge" title="LLM provider and model">LLM: …</span>
+        <span id="stock-mode-pill" class="badge subtle" title="Current stock data mode">Stock mode: …</span>
+        <span id="health">Checking…</span>
+        <div class="llm-switch">
+          <label for="llm-provider" class="sr-only">Provider</label>
+          <select id="llm-provider" title="LLM provider">
+            <option value="mock">Mock</option>
+            <option value="openai">OpenAI</option>
+          </select>
+          <input id="llm-model" placeholder="gpt-4o-mini" title="Model (OpenAI)" />
+          <button id="llm-apply" title="Apply LLM settings">Apply</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="tab-agents" class="tab active">
+        <h2>Agents</h2>
+        <div class="card">
+          <h3>Create Agent</h3>
+          <form id="agent-create-form" class="form-grid">
+            <label>
+              Name
+              <input id="agent-name" placeholder="ResearchBot" required />
+            </label>
+            <label>
+              Description
+              <input id="agent-desc" placeholder="Focus: tech industry summaries" />
+            </label>
+            <div class="row actions"><button type="submit">Create</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Manage Agents</h3>
+          <div id="agent-list" class="table-wrap">No agents yet.</div>
+          <div class="meta">Delete removes the agent and all its knowledge.</div>
+        </div>
+        <div class="card">
+          <h3>Learn Topic</h3>
+          <form id="agent-learn-form" class="form-grid">
+            <label>
+              Agent
+              <select id="agent-learn-select"></select>
+            </label>
+            <label>
+              Topic
+              <input id="agent-topic" placeholder="Edge AI chips" />
+            </label>
+            <label>
+              Max Sources
+              <input id="agent-max-sources" type="number" min="1" max="12" value="6" />
+            </label>
+            <div class="row actions"><button type="submit">Learn</button></div>
+          </form>
+          <div id="agent-learn-output" class="meta"></div>
+        </div>
+        <div class="card">
+          <h3>Agent Knowledge</h3>
+          <div id="agent-knowledge-list" class="table-wrap">Select an agent to view knowledge entries.</div>
+        </div>
+        <div class="card">
+          <h3>Agent LLM Settings</h3>
+          <form id="agent-settings-form" class="form-grid">
+            <label>
+              Agent
+              <select id="agent-settings-select"></select>
+            </label>
+            <label>
+              Provider Override
+              <select id="agent-settings-provider">
+                <option value="">(inherit global)</option>
+                <option value="openai">openai</option>
+                <option value="mock">mock</option>
+              </select>
+            </label>
+            <label>
+              Model (optional)
+              <input id="agent-settings-model" placeholder="gpt-4o-mini" />
+            </label>
+            <label>
+              System Prompt (optional)
+              <textarea id="agent-settings-prompt" rows="3" placeholder="Custom system instructions for this agent"></textarea>
+            </label>
+            <div class="row actions"><button type="submit">Save Settings</button></div>
+            <div id="agent-settings-output" class="meta"></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Modular AI Agent</h3>
+          <p class="meta">Run the capability-wheel agent pipeline for an ad-hoc research goal. Context and preferences are optional JSON blocks.</p>
+          <form id="ai-agent-form" class="form-grid">
+            <label>
+              Goal
+              <textarea id="ai-agent-goal" rows="3" placeholder="e.g., Summarize bullish and bearish drivers for quantum computing platforms"></textarea>
+            </label>
+            <label>
+              Context (JSON, optional)
+              <textarea id="ai-agent-context" rows="3" placeholder='{"watchlist": ["QBTS", "NVDA"], "risk": "moderate"}'></textarea>
+            </label>
+            <label>
+              Preferences (JSON, optional)
+              <textarea id="ai-agent-preferences" rows="3" placeholder='{"tone": "concise", "audience": "portfolio team"}'></textarea>
+            </label>
+            <div class="row actions"><button type="submit">Run Modular Agent</button><button type="button" id="ai-agent-reset">Clear</button></div>
+          </form>
+          <div id="ai-agent-output" class="table-wrap">No run yet.</div>
+        </div>
+        <div class="card">
+          <h3>Autonomous Run</h3>
+          <form id="agent-auto-form" class="form-grid">
+            <label>
+              Agent
+              <select id="agent-auto-select"></select>
+            </label>
+            <label>
+              Research Goal
+              <textarea id="agent-auto-goal" rows="3" placeholder="e.g., Latest advances in edge TPU power efficiency"></textarea>
+            </label>
+            <label>
+              Max Steps
+              <input id="agent-auto-steps" type="number" min="1" max="10" value="3" />
+            </label>
+            <div class="row actions"><button type="submit">Start Run</button><button type="button" id="agent-auto-cancel" disabled>Cancel</button></div>
+            <div id="agent-auto-status" class="meta"></div>
+          </form>
+          <div class="table-wrap" id="agent-auto-logs">No run yet.</div>
+        </div>
+      </section>
+    </main>
+
+  <script src="/static/app.js?v=dev"></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+console.log('Alerts script loaded.');

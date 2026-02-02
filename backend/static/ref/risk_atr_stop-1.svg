@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g stroke="#2c3e50" stroke-width="1" fill="none">
+    <polyline points="30,150 90,130 150,110 210,100 270,95" stroke="#10b981" stroke-width="3"/>
+    <line x1="150" y1="110" x2="150" y2="70" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <rect x="140" y="100" width="25" height="20" fill="rgba(16,185,129,0.15)" stroke="#10b981"/>
+    <text x="142" y="113" font-size="10" fill="#065f46">Entry</text>
+    <line x1="135" y1="125" x2="185" y2="125" stroke="#ef4444"/>
+    <text x="136" y="139" font-size="10" fill="#991b1b">Stop = Entry - 1 ATR</text>
+    <line x1="150" y1="110" x2="210" y2="90" stroke="#f59e0b" stroke-dasharray="5 3"/>
+    <text x="180" y="88" font-size="10" fill="#92400e">Target ≥ 1.5R</text>
+  </g>
+</svg>

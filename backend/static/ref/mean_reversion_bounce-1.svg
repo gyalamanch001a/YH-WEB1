@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g stroke="#111827" fill="none">
+    <polyline points="20,80 60,70 100,60 140,55 180,60 220,70 260,85 300,95 340,100" stroke="#6b7280"/>
+    <polyline points="20,120 60,110 100,100 140,90 180,80 220,90 260,100 300,110 340,120" stroke="#10b981" stroke-width="3"/>
+    <line x1="180" y1="60" x2="180" y2="130" stroke="#9ca3af" stroke-dasharray="4 3"/>
+    <text x="184" y="70" font-size="10" fill="#374151">Mean (MA)</text>
+    <text x="184" y="126" font-size="10" fill="#374151">Overshoot → bounce</text>
+  </g>
+</svg>
